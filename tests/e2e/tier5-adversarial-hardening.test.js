@@ -128,6 +128,13 @@ describe("Tier 5.1: Unicode, Diacritics & Cyrillic Triage & Search Hardening", 5
     }
   });
 
+  await it("should handle zero-width spaces, soft hyphens, and non-breaking spaces gracefully", async () => {
+    const dirty = "Ish\u200Bberuvchi\u00A0maoshimni\u00ADto'lamadi";
+    const cleaned = triageMod.normalizeUzbek(dirty);
+    assert.ok(typeof cleaned === "string");
+    assert.ok(cleaned.length > 0);
+  });
+
   await it("should correctly extract Cyrillic tokens without character loss", async () => {
     const cyrillicText = "Меҳнат шартномаси, иш ҳақи ва таътил пули";
     const tokens = triageMod.extractUzbekTokens(cyrillicText);
@@ -135,6 +142,13 @@ describe("Tier 5.1: Unicode, Diacritics & Cyrillic Triage & Search Hardening", 5
     assert.ok(tokens.includes("меҳнат"));
     assert.ok(tokens.includes("ҳақи"));
     assert.ok(tokens.includes("таътил"));
+  });
+
+  await it("should classify mixed Latin and Cyrillic query without crashing", async () => {
+    const mixedQuery = "Ish beruvchim 2 oyлик maoshimni тўламаяпти va noqonuniy bo'shatmoqchi";
+    const res = triageMod.classifyLegalQuery(mixedQuery);
+    assert.equal(res.category, "labor", "Mixed script labor query must classify as labor");
+    assert.ok(res.score > 0);
   });
 
   await it("should classify authentic Cyrillic Labor dispute with statutory citation", async () => {
@@ -218,7 +232,6 @@ describe("Tier 5.1: Unicode, Diacritics & Cyrillic Triage & Search Hardening", 5
   });
 
   await it("should resolve Suffix Collision A: verbal infinitive -ish does NOT force labor", async () => {
-    // Both 'undirish' and 'topshirish' end with '-ish'
     const query = "Aliment undirish uchun sudga da'vo arizasi topshirish tartibi";
     const res = triageMod.classifyLegalQuery(query);
     assert.notEqual(res.category, "labor", "Must not misclassify as labor due to verbal suffix -ish");
@@ -248,6 +261,12 @@ describe("Tier 5.1: Unicode, Diacritics & Cyrillic Triage & Search Hardening", 5
     assert.notEqual(res.category, "housing");
   });
 
+  await it("should disambiguate real-estate property division from marital disputes", async () => {
+    const query = "Mulkni bo'lish va ko'chmas mulk bo'yicha kadastr hujjati asosida ulush ajratish";
+    const res = triageMod.classifyLegalQuery(query);
+    assert.equal(res.category, "property", "Real estate division without marriage keywords must score in property");
+  });
+
   await it("should find specialists in catalog search regardless of case or diacritics", async () => {
     // spec-1: Azizbek Rahimov
     const searchLower = filterSpecialistsCatalog({ search: "azizbek" });
@@ -262,6 +281,15 @@ describe("Tier 5.1: Unicode, Diacritics & Cyrillic Triage & Search Hardening", 5
     const spec4Straight = filterSpecialistsCatalog({ search: "To'rayev" });
     assert.equal(spec4Straight.length, 1);
     assert.equal(spec4Straight[0].id, "spec-4");
+  });
+
+  await it("should safely handle regex metacharacters in search queries without throwing", async () => {
+    const metaQueries = ["Aziz.*", "To'r[a-z]+", "(.*)", "+", "\\d+", "[", "]", "?", "$"];
+    for (const q of metaQueries) {
+      assert.doesNotThrow(() => {
+        filterSpecialistsCatalog({ search: q });
+      }, `Search query "${q}" must not throw regex error`);
+    }
   });
 });
 
@@ -337,7 +365,7 @@ describe("Tier 5.2: High-Concurrency & Rapid Consultation Status Mutations", 5, 
       id: "c-999",
       specialist_id: "spec-4",
       specialist_name: "Javohir To'rayev",
-      specialist_title: "Jinoyat huquqi bo'yicha advokat",
+      specialist_title: "Jinoyat huquqi bo'yokat",
       category: "Jinoyat huquqi",
       service_name: "Tezkor himoya",
       duration_minutes: 45,
@@ -359,6 +387,12 @@ describe("Tier 5.2: High-Concurrency & Rapid Consultation Status Mutations", 5, 
     assert.equal(c999.status, "pending");
     assert.equal(c999.price, 200000);
   });
+
+  await it("should gracefully handle mutation attempts on non-existent consultation IDs", async () => {
+    const { storageModule: storage } = createIsolatedStorageContext("./src/lib/consultation-storage.ts");
+    const nonExistent = storage.updateConsultationStatus("c-ghost-9999", "completed", "Non-existent update");
+    assert.equal(nonExistent, null, "Updating non-existent consultation must return null gracefully");
+  });
 });
 
 // ============================================================
@@ -371,7 +405,6 @@ describe("Tier 5.3: Malformed Client Storage Recovery (Self-Healing)", 5, async 
     );
     mockStorage.setItem("themis_consultations", "###MALFORMED_JSON_STRING{{{");
 
-    // Must NOT throw, must return seed consultations
     const result = storage.getStoredConsultations();
     assert.ok(Array.isArray(result));
     assert.equal(result.length, 3);
@@ -395,7 +428,6 @@ describe("Tier 5.3: Malformed Client Storage Recovery (Self-Healing)", 5, async 
     );
     mockStorage.setItem("themis_consultations", "{corrupted");
 
-    // Saving a new consultation resets storage with healthy JSON
     storage.saveConsultation({
       id: "c-heal-1",
       specialist_id: "spec-1",
@@ -521,7 +553,6 @@ describe("Tier 5.3: Malformed Client Storage Recovery (Self-Healing)", 5, async 
     const retrieved = aiStorage.getPendingInquiry(true);
     assert.equal(retrieved, complexQuery);
 
-    // Reading with clearAfterRead = true must clear the key
     const emptyAfter = aiStorage.getPendingInquiry(false);
     assert.equal(emptyAfter, null);
   });
@@ -539,8 +570,8 @@ describe("Tier 5.4: Platform Commission & Financial Fee Boundary Invariants", 5,
     assert.equal(res.platformFee + res.specialistNet, res.price);
   });
 
-  await it("should satisfy zero-sum ledger invariant (fee + net === gross) across 1..500 UZS", async () => {
-    for (let price = 1; price <= 500; price++) {
+  await it("should satisfy zero-sum ledger invariant (fee + net === gross) across 1..1000 UZS", async () => {
+    for (let price = 1; price <= 1000; price++) {
       const res = calculateCommission(price);
       assert.equal(
         res.platformFee + res.specialistNet,
@@ -606,8 +637,6 @@ describe("Tier 5.4: Platform Commission & Financial Fee Boundary Invariants", 5,
     assert.throws(() => calculateCommission("100000"), /musbat son/);
     assert.throws(() => calculateCommission(null), /musbat son/);
 
-    // Adversarial finding: in JS, typeof NaN === 'number' and NaN < 0 is false.
-    // Verify empirical behavior of calculateCommission when passed NaN.
     const nanRes = calculateCommission(NaN);
     assert.ok(Number.isNaN(nanRes.platformFee), "calculateCommission(NaN) yields NaN platformFee");
   });
@@ -635,7 +664,6 @@ describe("Tier 5.5: Deep Link Verification & Route Group Integrity", 5, async ()
   const srcFiles = scanDir(path.resolve("./src"));
 
   await it("should verify 0 occurrences of leaked Next.js route groups in all links", async () => {
-    // Route groups: /(dashboard)/, /(specialist)/, /(admin)/, /(auth)/, /(client)/
     const routeGroupRegex = /href=["'`]\/?\([a-zA-Z0-9_\-]+\)/i;
     const violations = [];
 
@@ -654,7 +682,6 @@ describe("Tier 5.5: Deep Link Verification & Route Group Integrity", 5, async ()
   });
 
   await it("should verify 0 occurrences of invalid /dashboard/ route prefixes", async () => {
-    // Invalid prefixes: /dashboard/specialists, /dashboard/consultations, /dashboard/ai-chat, /dashboard/profile
     const invalidDashboardPrefixRegex = /["'`]\/dashboard\/(specialists|consultations|ai-chat|profile)/;
     const violations = [];
 
@@ -673,7 +700,6 @@ describe("Tier 5.5: Deep Link Verification & Route Group Integrity", 5, async ()
   });
 
   await it("should ensure all internal navigation links map to authentic App Router routes", async () => {
-    // Extract static string literals in href="/..."
     const hrefRegex = /href=["'](\/[a-zA-Z0-9_\-\/#?]*)["']/g;
     const validStaticRoutes = new Set([
       "/",
@@ -716,12 +742,11 @@ describe("Tier 5.5: Deep Link Verification & Route Group Integrity", 5, async ()
       }
     }
 
-    // Verify all discovered routes map to static routes or dynamic routes
     for (const r of discoveredRoutes) {
       const isKnownStatic = validStaticRoutes.has(r);
-      const isDynamicAiChat = r.startsWith("/ai-chat/"); // e.g. /ai-chat/new -> maps to /ai-chat/[id]
-      const isDynamicSpecialist = r.startsWith("/specialists/"); // e.g. /specialists/spec-1 -> maps to /specialists/[id]
-      const isDynamicConsultation = r.startsWith("/consultations/"); // e.g. /consultations/c-101 -> maps to /consultations/[id]
+      const isDynamicAiChat = r.startsWith("/ai-chat/");
+      const isDynamicSpecialist = r.startsWith("/specialists/");
+      const isDynamicConsultation = r.startsWith("/consultations/");
 
       assert.ok(
         isKnownStatic || isDynamicAiChat || isDynamicSpecialist || isDynamicConsultation,

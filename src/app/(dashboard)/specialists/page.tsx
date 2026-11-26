@@ -339,11 +339,11 @@ function SpecialistsCatalogContent() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase bg-[#C59B27]/20 text-[#E7D7AC] border border-[#C59B27]/50 backdrop-blur-sm">
                 <Landmark className="h-3.5 w-3.5 text-[#D4AF37]" />
-                O&apos;zbekiston Respublikasi Davlat Reyestri
+                Themis advokatlar reyestri
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sans font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-600/50">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                Adliya Vazirligi Nazoratida
+                Litsenziyasi tekshirilgan
               </span>
             </div>
 
@@ -403,7 +403,7 @@ function SpecialistsCatalogContent() {
           </div>
 
           <div className="flex items-center gap-4 font-mono text-[11px] text-slate-300">
-            <span>Lex.uz Qonunchilik Bazasi Bilan Sinxron</span>
+            <span>Litsenziya raqami tekshiriladi</span>
             <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">100% Eskrou Kafolati</span>
           </div>
@@ -555,9 +555,9 @@ function SpecialistsCatalogContent() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Barcha reytinglar</SelectItem>
-                <SelectItem value="4.8">★ 4.8+ A&apos;lo daraja</SelectItem>
-                <SelectItem value="4.5">★ 4.5+ Yuqori ishonch</SelectItem>
-                <SelectItem value="4.0">★ 4.0+ Yaxshi</SelectItem>
+                <SelectItem value="4.8">4.8+ A&apos;lo daraja</SelectItem>
+                <SelectItem value="4.5">4.5+ Yuqori ishonch</SelectItem>
+                <SelectItem value="4.0">4.0+ Yaxshi</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -705,7 +705,7 @@ function SpecialistsCatalogContent() {
         </p>
 
         <p className="hidden sm:block text-[11px]">
-          Litsenziya: O&apos;zR Adliya Vazirligi davlat reyestri asosida
+          Litsenziya platforma administratori tomonidan tekshirilgan
         </p>
       </div>
 

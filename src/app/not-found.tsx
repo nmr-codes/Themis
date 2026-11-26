@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   Scale,
@@ -159,12 +161,13 @@ export default function RootNotFound() {
 
         {/* Back Button */}
         <div className="text-center">
-          <Button variant="ghost" asChild className="hover:bg-gold-500/10 text-muted-foreground hover:text-foreground">
-            <Link href="/" className="inline-flex items-center gap-2 text-xs">
-              <Home className="w-3.5 h-3.5" />
-              <span>Bosh sahifaga qaytish</span>
-            </Link>
-          </Button>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs py-2 px-4 rounded-md hover:bg-gold-500/10 text-muted-foreground hover:text-foreground transition-colors font-medium border border-[#C5A059]/20"
+          >
+            <Home className="w-3.5 h-3.5" />
+            <span>Bosh sahifaga qaytish</span>
+          </Link>
         </div>
       </div>
     </div>

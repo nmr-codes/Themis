@@ -1,34 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans, Cinzel } from "next/font/google";
+import { Onest, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 
-// Uzbek Legal Editorial Typography Pairings
-const serifFont = Playfair_Display({
+// Onest: UI face with Latin + Cyrillic. Source Serif 4: display face for headings and figures.
+const sansFont = Onest({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const serifFont = Source_Serif_4({
   subsets: ["latin", "cyrillic"],
   variable: "--font-serif",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ["latin", "cyrillic-ext"],
-  variable: "--font-sans",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const cinzelFont = Cinzel({
-  subsets: ["latin"],
-  variable: "--font-cinzel",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "600", "700"],
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF7F0" },
-    { media: "(prefers-color-scheme: dark)", color: "#081021" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F4EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1020" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -90,9 +82,9 @@ export default function RootLayout({
   return (
     <html
       lang="uz"
-      className={`${serifFont.variable} ${sansFont.variable} ${cinzelFont.variable}`}
+      className={`${serifFont.variable} ${sansFont.variable}`}
     >
-      <body className="font-sans antialiased selection:bg-gold-500/20 selection:text-obsidian bg-background text-foreground min-h-screen">
+      <body className="font-sans antialiased selection:bg-primary/20 bg-background text-foreground min-h-screen">
         {children}
         <Toaster
           position="top-right"
@@ -101,7 +93,7 @@ export default function RootLayout({
             style: {
               fontFamily: "var(--font-sans), system-ui, sans-serif",
               borderRadius: "0.5rem",
-              border: "1px solid rgba(197, 155, 39, 0.25)",
+              border: "1px solid hsl(var(--border))",
             },
           }}
         />

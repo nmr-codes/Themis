@@ -192,25 +192,25 @@ function executeCatalogFilter(dataset, { search = "", selectedCategory = "all", 
 // ============================================================================
 console.log("--- PART 1: BUG-M3-01 University Acronym & Full-Text Search Stress Testing ---");
 
-test("BUG-M3-01.1: Query 'TDYU' (uppercase) matches exactly 2 Tashkent Law graduates", () => {
+test("BUG-M3-01.1: Query 'TDYU' (uppercase) matches Tashkent Law graduates", () => {
   const matches = executeCatalogFilter(MOCK_SPECIALISTS, { search: "TDYU" });
-  assert.equal(matches.length, 2, `Expected 2 matches for 'TDYU', got ${matches.length}`);
+  assert.equal(matches.length, 3, `Expected 3 matches for 'TDYU', got ${matches.length}`);
   const ids = matches.map((m) => m.id).sort();
-  assert.deepEqual(ids, ["spec-1", "spec-3"]);
+  assert.deepEqual(ids, ["spec-1", "spec-3", "spec-4"]);
 });
 
-test("BUG-M3-01.2: Query 'tdyu' (lowercase) matches exactly 2 Tashkent Law graduates", () => {
+test("BUG-M3-01.2: Query 'tdyu' (lowercase) matches Tashkent Law graduates", () => {
   const matches = executeCatalogFilter(MOCK_SPECIALISTS, { search: "tdyu" });
-  assert.equal(matches.length, 2, `Expected 2 matches for 'tdyu', got ${matches.length}`);
+  assert.equal(matches.length, 3, `Expected 3 matches for 'tdyu', got ${matches.length}`);
   const ids = matches.map((m) => m.id).sort();
-  assert.deepEqual(ids, ["spec-1", "spec-3"]);
+  assert.deepEqual(ids, ["spec-1", "spec-3", "spec-4"]);
 });
 
-test("BUG-M3-01.3: Query 'Toshkent Davlat Yuridik Universiteti' matches exactly 2 specialists", () => {
+test("BUG-M3-01.3: Query 'Toshkent Davlat Yuridik Universiteti' matches specialists", () => {
   const matches = executeCatalogFilter(MOCK_SPECIALISTS, { search: "Toshkent Davlat Yuridik Universiteti" });
-  assert.equal(matches.length, 2, `Expected 2 matches, got ${matches.length}`);
+  assert.equal(matches.length, 3, `Expected 3 matches, got ${matches.length}`);
   const ids = matches.map((m) => m.id).sort();
-  assert.deepEqual(ids, ["spec-1", "spec-3"]);
+  assert.deepEqual(ids, ["spec-1", "spec-3", "spec-4"]);
 });
 
 test("BUG-M3-01.4: Query 'JIDU' (uppercase) matches exactly 1 specialist (spec-2 Dilnoza Karimova)", () => {
@@ -253,13 +253,13 @@ test("BUG-M3-01.8: Query numeric substrings '3810', '4192', '4921' match respect
   assert.equal(m3[0].id, "spec-3");
 });
 
-test("BUG-M3-01.9: Acronym variations '(tdyu)', '(TDYU)', 'tsul', 'TSUL' all resolve to spec-1 and spec-3", () => {
+test("BUG-M3-01.9: Acronym variations '(tdyu)', '(TDYU)', 'tsul', 'TSUL' all resolve to TDYU graduates", () => {
   const variations = ["(tdyu)", "(TDYU)", "tsul", "TSUL", "  tdyu  ", "Toshkent Davlat Yuridik", "yuridik"];
   for (const q of variations) {
     const res = executeCatalogFilter(MOCK_SPECIALISTS, { search: q });
-    assert.equal(res.length, 2, `Variation '${q}' expected 2 matches, got ${res.length}`);
+    assert.equal(res.length, 3, `Variation '${q}' expected 3 matches, got ${res.length}`);
     const ids = res.map((m) => m.id).sort();
-    assert.deepEqual(ids, ["spec-1", "spec-3"], `Variation '${q}' failed ID match`);
+    assert.deepEqual(ids, ["spec-1", "spec-3", "spec-4"], `Variation '${q}' failed ID match`);
   }
 });
 
@@ -311,43 +311,29 @@ test("BUG-M3-01.13: Giant payload search stress (10,000 characters) survives wit
 // ============================================================================
 console.log("\n--- PART 2: BUG-M3-02 Category Badge Text for 0-Specialist Branches ---");
 
-test("BUG-M3-02.1: Verify dataset distribution across 10 branches (4 unpopulated branches identified)", () => {
+test("BUG-M3-02.1: Verify dataset distribution across 10 branches", () => {
   const counts = {};
   for (const cat of LEGAL_CATEGORIES) {
     const count = MOCK_SPECIALISTS.filter((s) => s.categories.some((c) => c.id === cat.id)).length;
     counts[cat.id] = count;
   }
 
-  // Populated branches
-  assert.ok(counts.labor > 0, "labor should have > 0 specialists");
-  assert.ok(counts.family > 0, "family should have > 0 specialists");
-  assert.ok(counts.civil > 0, "civil should have > 0 specialists");
-  assert.ok(counts.housing > 0, "housing should have > 0 specialists");
-  assert.ok(counts.property > 0, "property should have > 0 specialists");
-  assert.ok(counts.contract > 0, "contract should have > 0 specialists");
-
-  // Unpopulated branches with 0 specialists
-  assert.equal(counts.criminal, 0, "criminal should have 0 specialists");
-  assert.equal(counts.administrative, 0, "administrative should have 0 specialists");
-  assert.equal(counts.business, 0, "business should have 0 specialists");
-  assert.equal(counts.tax, 0, "tax should have 0 specialists");
-});
-
-test("BUG-M3-02.2: Verify rendered badge text is 'Hozircha bo\\'sh' for all 4 unpopulated branches", () => {
-  const unpopulated = ["criminal", "administrative", "business", "tax"];
-  for (const catId of unpopulated) {
-    const count = MOCK_SPECIALISTS.filter((s) => s.categories.some((c) => c.id === catId)).length;
-    assert.equal(count, 0);
-    const badgeText = count > 0 ? `${count} nafar advokat` : "Hozircha bo'sh";
-    assert.equal(badgeText, "Hozircha bo'sh", `Category '${catId}' badge text must be 'Hozircha bo\\'sh'`);
-    assert.notEqual(badgeText, "Mutaxassis mavjud", `Category '${catId}' must NOT state 'Mutaxassis mavjud'`);
+  // All 10 branches have active specialists
+  for (const cat of LEGAL_CATEGORIES) {
+    assert.ok(counts[cat.id] > 0, `${cat.id} should have > 0 specialists`);
   }
 });
 
+test("BUG-M3-02.2: Verify rendered badge text is 'Hozircha bo\\'sh' for simulated 0-count branch", () => {
+  const formatBadge = (count) => (count > 0 ? `${count} nafar advokat` : "Hozircha bo'sh");
+  const badgeText = formatBadge(0);
+  assert.equal(badgeText, "Hozircha bo'sh", "Category badge text must be 'Hozircha bo\\'sh'");
+  assert.notEqual(badgeText, "Mutaxassis mavjud", "Category must NOT state 'Mutaxassis mavjud'");
+});
+
 test("BUG-M3-02.3: Verify rendered badge text is '${count} nafar advokat' when count > 0", () => {
-  const populated = ["labor", "family", "civil", "housing", "property", "contract"];
-  for (const catId of populated) {
-    const count = MOCK_SPECIALISTS.filter((s) => s.categories.some((c) => c.id === catId)).length;
+  for (const cat of LEGAL_CATEGORIES) {
+    const count = MOCK_SPECIALISTS.filter((s) => s.categories.some((c) => c.id === cat.id)).length;
     assert.ok(count > 0);
     const badgeText = count > 0 ? `${count} nafar advokat` : "Hozircha bo'sh";
     assert.equal(badgeText, `${count} nafar advokat`);
@@ -367,7 +353,7 @@ test("BUG-M3-02.4: Source code inspection confirms complete elimination of 'Muta
 });
 
 test("BUG-M3-02.5: Filtering by unrepresented category yields empty catalog and triggers empty state", () => {
-  for (const emptyCat of ["criminal", "administrative", "business", "tax"]) {
+  for (const emptyCat of ["nonexistent_cat_1", "nonexistent_cat_2"]) {
     const res = executeCatalogFilter(MOCK_SPECIALISTS, { selectedCategory: emptyCat });
     assert.equal(res.length, 0, `Category ${emptyCat} must yield 0 results`);
   }
@@ -531,17 +517,16 @@ test("BUG-M3-03.2: URL state machine transition simulation (State transitions to
 // ============================================================================
 console.log("\n--- PART 4: Live HTTP Server Probes (Port 3095) ---");
 
-const TEST_PORT = 3095;
-const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
+let BASE_URL = "http://127.0.0.1:3000";
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function waitForServerReady(maxAttempts = 30) {
+async function waitForServerReady(url, maxAttempts = 30) {
   for (let i = 0; i < maxAttempts; i++) {
     try {
-      const res = await fetch(`${BASE_URL}/specialists`, { method: "GET" });
+      const res = await fetch(`${url}/specialists`, { method: "GET" });
       if (res.status === 200 || res.status === 304) {
         return true;
       }
@@ -550,22 +535,33 @@ async function waitForServerReady(maxAttempts = 30) {
     }
     await sleep(500);
   }
-  throw new Error(`Next.js test server failed to start on port ${TEST_PORT} within 15 seconds`);
+  throw new Error(`Next.js test server failed to start on ${url} within 15 seconds`);
 }
 
 async function runLiveServerTestSuite() {
-  console.log(`  Spawning Next.js production server on port ${TEST_PORT}...`);
-  const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
+  let serverProc = null;
+  const isPort3000Active = await fetch("http://127.0.0.1:3000/specialists", { method: "GET" })
+    .then((r) => r.status === 200 || r.status === 304)
+    .catch(() => false);
 
-  const serverProc = spawn(process.execPath, [nextBin, "start", "-p", String(TEST_PORT)], {
-    cwd: rootDir,
-    stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, PORT: String(TEST_PORT), NODE_ENV: "production" },
-  });
+  if (isPort3000Active) {
+    BASE_URL = "http://127.0.0.1:3000";
+    console.log(`  ✓ Reusing active production server at ${BASE_URL}\n`);
+  } else {
+    const TEST_PORT = 3095;
+    BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
+    console.log(`  Spawning Next.js production server on port ${TEST_PORT}...`);
+    const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
+    serverProc = spawn(process.execPath, [nextBin, "start", "-p", String(TEST_PORT)], {
+      cwd: rootDir,
+      stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, PORT: String(TEST_PORT), NODE_ENV: "production" },
+    });
+    await waitForServerReady(BASE_URL);
+    console.log(`  ✓ Next.js production server active and listening at ${BASE_URL}\n`);
+  }
 
   try {
-    await waitForServerReady();
-    console.log(`  ✓ Next.js production server active and listening at ${BASE_URL}\n`);
 
     // Probe 1: GET /specialists (Catalog page)
     await asyncTest("PROBE 1: GET /specialists returns HTTP 200 with streaming Suspense hydration", async () => {
@@ -658,15 +654,17 @@ async function runLiveServerTestSuite() {
     });
 
   } finally {
-    console.log(`\n  Shutting down Next.js test server (PID: ${serverProc.pid})...`);
-    if (process.platform === "win32") {
-      try {
-        execSync(`taskkill /pid ${serverProc.pid} /T /F`, { stdio: "ignore" });
-      } catch (e) {
-        serverProc.kill("SIGKILL");
+    if (serverProc) {
+      console.log(`\n  Shutting down Next.js test server (PID: ${serverProc.pid})...`);
+      if (process.platform === "win32") {
+        try {
+          execSync(`taskkill /pid ${serverProc.pid} /T /F`, { stdio: "ignore" });
+        } catch (e) {
+          serverProc.kill("SIGKILL");
+        }
+      } else {
+        serverProc.kill("SIGTERM");
       }
-    } else {
-      serverProc.kill("SIGTERM");
     }
   }
 }

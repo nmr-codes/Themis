@@ -19,7 +19,7 @@ console.log("===================================================================
 
 const isWindows = process.platform === "win32";
 const PORT = 3088;
-const BASE_URL = `http://127.0.0.1:${PORT}`;
+let activeBaseUrl = `http://127.0.0.1:${PORT}`;
 
 async function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -28,7 +28,7 @@ async function sleep(ms) {
 async function waitForServer(maxAttempts = 30) {
   for (let i = 0; i < maxAttempts; i++) {
     try {
-      const res = await fetch(`${BASE_URL}/`, { method: "HEAD" });
+      const res = await fetch(`${activeBaseUrl}/`, { method: "HEAD" });
       if (res.status === 200 || res.status === 304) {
         return true;
       }
@@ -41,27 +41,38 @@ async function waitForServer(maxAttempts = 30) {
 }
 
 async function runLiveProbes() {
-  console.log(`[1/5] Spawning 'next start -p ${PORT}' in production mode...`);
-  
-  const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
-  const serverProcess = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], {
-    stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, PORT: String(PORT), NODE_ENV: "production" },
-    detached: false,
-  });
-
-  serverProcess.stderr.on("data", (data) => {
-    // console.log(`[Next.js stderr] ${data}`);
-  });
+  let serverProcess = null;
+  let isAlreadyLive = false;
 
   try {
-    console.log(`[2/5] Waiting for server at ${BASE_URL}...`);
-    await waitForServer();
-    console.log(`  ✓ Server is LIVE and accepting connections!\n`);
+    const check = await fetch("http://127.0.0.1:3000/", { method: "HEAD" });
+    if (check.status === 200 || check.status === 304) {
+      isAlreadyLive = true;
+      activeBaseUrl = "http://127.0.0.1:3000";
+      console.log(`  ✓ Reusing active production server at ${activeBaseUrl}\n`);
+    }
+  } catch {}
+
+  if (!isAlreadyLive) {
+    console.log(`[1/5] Spawning 'next start -p ${PORT}' in production mode...`);
+    const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
+    serverProcess = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], {
+      stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, PORT: String(PORT), NODE_ENV: "production" },
+      detached: false,
+    });
+  }
+
+  try {
+    if (!isAlreadyLive) {
+      console.log(`[2/5] Waiting for server at ${activeBaseUrl}...`);
+      await waitForServer();
+      console.log(`  ✓ Server is LIVE and accepting connections!\n`);
+    }
 
     // Probe 1: Root Landing Page (HTTP 200, Editorial Layout, Fonts)
     console.log("[3/5] Testing GET / (Landing Page & Root Layout)...");
-    const homeRes = await fetch(`${BASE_URL}/`);
+    const homeRes = await fetch(`${activeBaseUrl}/`);
     assert.equal(homeRes.status, 200, "Root page must return HTTP 200");
     const homeHtml = await homeRes.text();
     assert.ok(
@@ -76,7 +87,7 @@ async function runLiveProbes() {
 
     // Probe 2: Public Specialists Catalog (HTTP 200, NO redirect for unauthenticated visitors)
     console.log("\n[4/5] Testing GET /specialists (Unauthenticated Citizen Access)...");
-    const specRes = await fetch(`${BASE_URL}/specialists`, { redirect: "manual" });
+    const specRes = await fetch(`${activeBaseUrl}/specialists`, { redirect: "manual" });
     assert.equal(
       specRes.status,
       200,
@@ -91,7 +102,7 @@ async function runLiveProbes() {
 
     // Probe 3: Non-existent route 404 Boundary
     console.log("\n[5/5] Testing GET /adversarial-nonexistent-route-xyz (404 Boundary)...");
-    const notFoundRes = await fetch(`${BASE_URL}/adversarial-nonexistent-route-xyz-98765`, {
+    const notFoundRes = await fetch(`${activeBaseUrl}/adversarial-nonexistent-route-xyz-98765`, {
       redirect: "manual",
     });
     assert.equal(notFoundRes.status, 404, `Unknown route must return HTTP 404, got ${notFoundRes.status}`);
@@ -109,13 +120,15 @@ async function runLiveProbes() {
     console.log("  ALL LIVE SERVER EMPIRICAL PROBES PASSED (100% SUCCESS)");
     console.log("======================================================================\n");
   } finally {
-    console.log("Shutting down test Next.js server...");
-    if (isWindows) {
-      spawn("taskkill", ["/pid", String(serverProcess.pid), "/f", "/t"]);
-    } else {
-      serverProcess.kill("SIGTERM");
+    if (serverProcess) {
+      console.log("Shutting down test Next.js server...");
+      if (isWindows) {
+        spawn("taskkill", ["/pid", String(serverProcess.pid), "/f", "/t"]);
+      } else {
+        serverProcess.kill("SIGTERM");
+      }
+      await sleep(1000);
     }
-    await sleep(1000);
   }
 }
 

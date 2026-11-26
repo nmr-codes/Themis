@@ -236,7 +236,7 @@ export default function AdminSpecialistsPage() {
 
           {spec.status === "approved" && (
             <Badge className="bg-emerald-100 text-[#166534] border-0 text-xs py-1 px-2.5 font-semibold">
-              Tasdiqlangan ✓
+              Tasdiqlangan
             </Badge>
           )}
 

@@ -1,0 +1,238 @@
+﻿node : (node:5512) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of 
+file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js is not specified and it doesn't parse as CommonJS.
+At line:1 char:1
++ node tests/e2e/runner.js 2>&1 | Out-File -FilePath .agents/teamwork/c ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:5512) [MO...se as CommonJS.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\Bro\Desktop\Themis\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1m[34m======================================================================[0m
+[1m[34m  THEMIS (HUQUQIY YORDAM) ΓÇö END-TO-END AUTOMATED TEST RUNNER[0m
+[1m[34m  Uzbekistan Legal Consultation Platform ΓÇó Lex.uz Triage Engine[0m
+[1m[34m======================================================================[0m
+
+
+[1m[TIER 1] Feature 1: Multi-Role Authentication & Demo Personas[0m
+    [32mΓ£ô[0m should authenticate citizen client demo persona and route to client dashboard [36m(0ms)[0m
+    [32mΓ£ô[0m should authenticate specialist advocate demo persona and route to specialist portal [36m(0ms)[0m
+    [32mΓ£ô[0m should authenticate system admin demo persona and route to admin panel [36m(0ms)[0m
+    [32mΓ£ô[0m should successfully register a new client user with valid credentials [36m(0ms)[0m
+    [32mΓ£ô[0m should successfully register a new specialist advocate and redirect to specialist onboarding [36m(0ms)[0m
+    [32mΓ£ô[0m should reject registration when password is shorter than 6 characters [36m(0ms)[0m
+
+[1m[TIER 1] Feature 2: Specialist Catalog Search & Multi-Criteria Filtering[0m
+    [32mΓ£ô[0m should search catalog by specialist name (case-insensitive) [36m(0ms)[0m
+    [32mΓ£ô[0m should filter specialists across all 10 legal branches [36m(0ms)[0m
+    [32mΓ£ô[0m should filter specialists by region (Tashkent City vs Samarkand vs Fergana) [36m(0ms)[0m
+    [32mΓ£ô[0m should filter specialists by real-time online presence [36m(0ms)[0m
+    [32mΓ£ô[0m should filter specialists by minimum rating threshold (4.8+ stars) [36m(0ms)[0m
+    [32mΓ£ô[0m should support combined multi-filter (labor + tashkent_city + online + 4.8 rating) [36m(0ms)[0m
+
+[1m[TIER 1] Feature 3: Specialist Profile Dossier & Service Tariff Matrix[0m
+    [32mΓ£ô[0m should provide authentic verified license badge (#ADV) and ministry seal [36m(0ms)[0m
+    [32mΓ£ô[0m should display complete educational pedigree and graduation year [36m(0ms)[0m
+    [32mΓ£ô[0m should expose multiple consultation service tariffs with formats and durations [36m(0ms)[0m
+    [32mΓ£ô[0m should expose client reviews with 1-5 ratings and optional specialist replies [36m(0ms)[0m
+    [32mΓ£ô[0m should verify active consultation count and positive rating average integrity [36m(0ms)[0m
+
+[1m[TIER 1] Feature 4: Consultation Booking & Lifecycle Persistence[0m
+    [32mΓ£ô[0m should create a pending consultation request conforming to Interface Contract 3 [36m(1ms)[0m
+    [32mΓ£ô[0m should reject booking when consultation time is omitted [36m(0ms)[0m
+    [32mΓ£ô[0m should reject booking with an unknown service tariff ID [36m(0ms)[0m
+    [32mΓ£ô[0m should preserve user problem description and notes in booking entity [36m(0ms)[0m
+    [32mΓ£ô[0m should correctly reflect consultation status transitions (pending -> scheduled -> completed) [36m(0ms)[0m
+
+[1m[TIER 1] Feature 5: AI Legal Triage Engine & Statutory Citations (HTTP Endpoint)[0m
+    [32mΓ£ô[0m should start ephemeral HTTP test server for /api/ai/chat [36m(15ms)[0m
+    [32mΓ£ô[0m should classify labor dispute, quote Lex.uz Mehnat Kodeksi, and recommend labor advocate [36m(19ms)[0m
+    [32mΓ£ô[0m should classify family/divorce dispute, quote Oila Kodeksi, and recommend family specialist [36m(3ms)[0m
+    [32mΓ£ô[0m should classify housing lease dispute, quote Fuqarolik/Uy-joy Kodeksi, and recommend housing advocate [36m(2ms)[0m
+    [32mΓ£ô[0m should return HTTP 400 when message is empty or missing [36m(1ms)[0m
+    [32mΓ£ô[0m should shut down ephemeral HTTP test server cleanly [36m(1ms)[0m
+
+[1m[TIER 1] Feature 6: Consultation Chat & Communication Session[0m
+    [32mΓ£ô[0m should append user message and simulate specialist attorney response [36m(17ms)[0m
+    [32mΓ£ô[0m should enforce non-empty message constraint in consultation chat [36m(0ms)[0m
+    [32mΓ£ô[0m should include time-of-day timestamps on all sent messages [36m(0ms)[0m
+    [32mΓ£ô[0m should maintain video room link metadata on consultation session [36m(0ms)[0m
+    [32mΓ£ô[0m should support document attachment flag in consultation chat interaction [36m(0ms)[0m
+
+[1m[TIER 1] Feature 7: Role Permissions & Administration Oversight[0m
+    [32mΓ£ô[0m should verify root admin access to specialist verification queue [36m(0ms)[0m
+    [32mΓ£ô[0m should approve specialist credentials and transition status to approved [36m(0ms)[0m
+    [32mΓ£ô[0m should reject specialist credentials with justification when license is invalid [36m(0ms)[0m
+    [32mΓ£ô[0m should block citizen users from accessing specialist earnings and schedule portals [36m(0ms)[0m
+    [32mΓ£ô[0m should block specialists from accessing root administrative controls [36m(0ms)[0m
+
+[1m[TIER 1] Feature 8: Financial Calculations & Platform Commission[0m
+    [32mΓ£ô[0m should calculate exact 15% platform commission on 100,000 UZS fee [36m(0ms)[0m
+    [32mΓ£ô[0m should calculate exact 15% platform commission on 180,000 UZS consultation [36m(0ms)[0m
+    [32mΓ£ô[0m should calculate exact 15% platform commission on 250,000 UZS consultation [36m(0ms)[0m
+    [32mΓ£ô[0m should handle 0 UZS pro-bono consultation with 0 platform fee [36m(0ms)[0m
+    [32mΓ£ô[0m should reject negative consultation prices with clear domain error [36m(0ms)[0m
+
+[1m[TIER 2] Boundary 1: AI Triage Input Boundaries & Robustness[0m
+    [32mΓ£ô[0m should initialize HTTP server for boundary verification [36m(3ms)[0m
+    [32mΓ£ô[0m should reject empty string payload with HTTP 400 [36m(5ms)[0m
+    [32mΓ£ô[0m should reject whitespace-only payload (tabs, spaces, newlines) with HTTP 400 [36m(2ms)[0m
+    [32mΓ£ô[0m should handle extremely large legal inquiry payload (>5,000 characters) without crashing [36m(1ms)[0m
+    [32mΓ£ô[0m should neutralize script/HTML injection in inquiry without breaking triage JSON [36m(1ms)[0m
+    [32mΓ£ô[0m should gracefully handle malformed JSON payload with HTTP 400 [36m(1ms)[0m
+    [32mΓ£ô[0m should close HTTP boundary test server [36m(0ms)[0m
+
+[1m[TIER 2] Boundary 2: Catalog & Search Regex/Special Character Boundaries[0m
+    [32mΓ£ô[0m should safely handle regex meta-characters without regex crash (.*, [a-z], (, ), ^, $) [36m(0ms)[0m
+    [32mΓ£ô[0m should return empty array for search queries with 0 matches [36m(0ms)[0m
+    [32mΓ£ô[0m should handle unknown/invalid category gracefully without throwing [36m(0ms)[0m
+    [32mΓ£ô[0m should handle unknown/invalid region identifier gracefully without throwing [36m(0ms)[0m
+    [32mΓ£ô[0m should handle boundary rating filters (0.0 matches all, 5.0 matches only perfect ratings) [36m(0ms)[0m
+
+[1m[TIER 2] Boundary 3: Authentication & Password Length Thresholds[0m
+    [32mΓ£ô[0m should reject password of length 5 (1 below threshold) [36m(0ms)[0m
+    [32mΓ£ô[0m should accept password of exact boundary length 6 [36m(0ms)[0m
+    [32mΓ£ô[0m should reject registration with empty full name [36m(0ms)[0m
+    [32mΓ£ô[0m should reject registration with invalid role privilege escalation attempt [36m(0ms)[0m
+    [32mΓ£ô[0m should accept long passwords (>64 characters) without truncation [36m(0ms)[0m
+
+[1m[TIER 2] Boundary 4: Consultation Booking & Time Constraints[0m
+    [32mΓ£ô[0m should verify minimum duration boundary (MIN_CONSULTATION_DURATION = 15 mins) [36m(0ms)[0m
+    [32mΓ£ô[0m should verify maximum duration boundary (MAX_CONSULTATION_DURATION = 120 mins) [36m(0ms)[0m
+    [32mΓ£ô[0m should preserve special Uzbek diacritics and apostrophes in user inquiry notes [36m(0ms)[0m
+    [32mΓ£ô[0m should reject booking when scheduled date string is unparseable garbage [36m(0ms)[0m
+    [32mΓ£ô[0m should reject booking for a nonexistent specialist ID [36m(0ms)[0m
+
+[1m[TIER 2] Boundary 5: Tariffs, Financial Calculations & Ledger Rounding[0m
+    [32mΓ£ô[0m should accurately round fractional commission cents to whole UZS currency units [36m(0ms)[0m
+    [32mΓ£ô[0m should calculate commission on high-value corporate consultation (50,000,000 UZS) [36m(0ms)[0m
+    [32mΓ£ô[0m should handle 0% commission override edge case [36m(0ms)[0m
+    [32mΓ£ô[0m should handle 100% commission edge case [36m(0ms)[0m
+    [32mΓ£ô[0m should reject non-numeric price inputs with domain error [36m(0ms)[0m
+
+[1m[TIER 3] Tier 3: Pairwise Cross-Feature Workflows[0m
+    [32mΓ£ô[0m should setup test server for cross-feature endpoint requests [36m(1ms)[0m
+    [32mΓ£ô[0m Workflow 1: Triage to Catalog ΓÇö citizen inquiry extracts legal category and directly filters matching advocates [36m(4ms)[0m
+    [32mΓ£ô[0m Workflow 2: Catalog to Booking Persistence ΓÇö browse catalog, inspect dossier, select tariff, submit booking [36m(0ms)[0m
+    [32mΓ£ô[0m Workflow 3: Consultation to Chat & Review ΓÇö appointment confirmation, chat interaction, video room, client review [36m(0ms)[0m
+    [32mΓ£ô[0m Workflow 4: Client Booking to Specialist Portal ΓÇö client creates request, specialist accepts, slot confirmed [36m(0ms)[0m
+    [32mΓ£ô[0m Workflow 5: Specialist Verification to Catalog Visibility ΓÇö unverified specialist hidden until admin approval [36m(0ms)[0m
+    [32mΓ£ô[0m Workflow 6: Escrow Release to Financial Commission Ledger ΓÇö calculate 15% platform split and specialist payout [36m(0ms)[0m
+    [32mΓ£ô[0m should close cross-feature test server [36m(0ms)[0m
+
+[1m[TIER 4] Tier 4: Real-World Citizen Workload Journeys[0m
+    [32mΓ£ô[0m should initialize test server for real-world scenarios [36m(1ms)[0m
+    [32mΓ£ô[0m Scenario 1: Labor Dispute Journey ΓÇö citizen facing 3-month unpaid wages and wrongful dismissal [36m(3ms)[0m
+    [32mΓ£ô[0m Scenario 2: Divorce & Child Support Journey ΓÇö alimony determination under Family Code and advocate consultation [36m(2ms)[0m
+    [32mΓ£ô[0m Scenario 3: Housing Eviction Journey ΓÇö unlawful 3-day eviction notice and security deposit retention [36m(1ms)[0m
+    [32mΓ£ô[0m Scenario 4: Commercial Contract & Debt Recovery ΓÇö business owner recovering unpaid delivery debt [36m(1ms)[0m
+    [32mΓ£ô[0m should terminate real-world test server [36m(0ms)[0m
+
+[1m[TIER 5] Tier 5.1: Unicode, Diacritics & Cyrillic Triage & Search Hardening[0m
+    [32mΓ£ô[0m should normalize all 6 Unicode apostrophe variants (', ΓÇÖ, ΓÇÿ, ╩╗, ╩╝, `) identically [36m(0ms)[0m
+    [32mΓ£ô[0m should handle zero-width spaces, soft hyphens, and non-breaking spaces gracefully [36m(0ms)[0m
+    [32mΓ£ô[0m should correctly extract Cyrillic tokens without character loss [36m(0ms)[0m
+    [32mΓ£ô[0m should classify mixed Latin and Cyrillic query without crashing [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Labor dispute with statutory citation [36m(1ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Family & Alimony dispute [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Housing & Eviction dispute [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Criminal procedure inquiry [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Tax penalty inquiry [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Business & Enterprise dispute [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Property & Real Estate inheritance [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Contract & Promissory Note breach [36m(0ms)[0m
+    [32mΓ£ô[0m should classify authentic Cyrillic Administrative infraction & traffic penalty [36m(0ms)[0m
+    [32mΓ£ô[0m should resolve Suffix Collision A: verbal infinitive -ish does NOT force labor [36m(0ms)[0m
+    [32mΓ£ô[0m should resolve Suffix Collision B: verbal -ish in contract does NOT force labor [36m(0ms)[0m
+    [32mΓ£ô[0m should resolve Substring Collision A: 'uy' in 'buyurtmachi' does NOT force housing [36m(0ms)[0m
+    [32mΓ£ô[0m should resolve Substring Collision B: 'uy' in 'buyruq' does NOT force housing [36m(0ms)[0m
+    [32mΓ£ô[0m should disambiguate real-estate property division from marital disputes [36m(0ms)[0m
+    [32mΓ£ô[0m should find specialists in catalog search regardless of case or diacritics [36m(0ms)[0m
+    [32mΓ£ô[0m should safely handle regex metacharacters in search queries without throwing [36m(0ms)[0m
+
+[1m[TIER 5] Tier 5.2: High-Concurrency & Rapid Consultation Status Mutations[0m
+    [32mΓ£ô[0m should verify full sequential status progression lifecycle [36m(12ms)[0m
+    [32mΓ£ô[0m should withstand rapid burst mutations (50 updates) without duplicate records [36m(8ms)[0m
+    [32mΓ£ô[0m should maintain integrity under concurrent rating submission and status update [36m(7ms)[0m
+    [32mΓ£ô[0m should isolate mutations across multiple distinct consultations concurrently [36m(7ms)[0m
+    [32mΓ£ô[0m should gracefully handle mutation attempts on non-existent consultation IDs [36m(10ms)[0m
+
+[1m[TIER 5] Tier 5.3: Malformed Client Storage Recovery (Self-Healing)[0m
+Failed to read consultations from localStorage SyntaxError: Unexpected token '#', "###MALFORM"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at Object.getStoredConsultations (evalmachine.<anonymous>:101:29)
+    at file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:408:28
+    at it (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:79:11)
+    [32mΓ£ô[0m should recover safely when themis_consultations contains malformed JSON [36m(7ms)[0m
+    at Object.fn (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:402:9)
+    at run (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:137:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    [32mΓ£ô[0m should recover safely when themis_consultations contains invalid non-array JSON [36m(7ms)[0m
+Failed to read consultations from localStorage SyntaxError: Expected property name or '}' in JSON at position 1 (line 
+1 column 2)
+    at JSON.parse (<anonymous>)
+    at getStoredConsultations (evalmachine.<anonymous>:101:29)
+    at Object.saveConsultation (evalmachine.<anonymous>:129:25)
+    at file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:431:13
+    at it (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:79:11)
+    at Object.fn (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:425:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async run (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:137:5)
+    [32mΓ£ô[0m should self-heal corrupted themis_consultations on subsequent save [36m(6ms)[0m
+Failed to read themis_ai_conversations: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 
+column 2)
+    at JSON.parse (<anonymous>)
+    [32mΓ£ô[0m should recover safely when themis_ai_conversations contains corrupted JSON [36m(17ms)[0m
+    at Object.getStoredAIConversations (evalmachine.<anonymous>:192:29)
+    at file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:460:28
+    at it (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:79:11)
+    at Object.fn (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:454:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async run (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:137:5)
+    [32mΓ£ô[0m should recover safely when themis_ai_conversations is an empty array [36m(24ms)[0m
+Failed to read themis_ai_conversations: SyntaxError: Unexpected token 'b', "bad data" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at getStoredAIConversations (evalmachine.<anonymous>:192:29)
+    at Object.getAIConversationById (evalmachine.<anonymous>:207:18)
+    at file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:483:28
+    at it (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:79:11)
+    at Object.fn (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/tier5-adversarial-hardening.test.js:477:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async run (file:///C:/Users/Bro/Desktop/Themis/tests/e2e/runner.js:137:5)
+    [32mΓ£ô[0m should retrieve conversation by ID even after storage recovery [36m(18ms)[0m
+    [32mΓ£ô[0m should safely parse and fallback themis_demo_user when malformed [36m(0ms)[0m
+    [32mΓ£ô[0m should safely fallback themis_specialist_services when malformed [36m(0ms)[0m
+    [32mΓ£ô[0m should safely handle themis_pending_inquiry with special characters and quotes [36m(15ms)[0m
+
+[1m[TIER 5] Tier 5.4: Platform Commission & Financial Fee Boundary Invariants[0m
+    [32mΓ£ô[0m should calculate exact splits on pro-bono consultation (0 UZS) [36m(0ms)[0m
+    [32mΓ£ô[0m should satisfy zero-sum ledger invariant (fee + net === gross) across 1..1000 UZS [36m(1ms)[0m
+    [32mΓ£ô[0m should calculate exact 15% / 85% splits across standard platform tariffs [36m(0ms)[0m
+    [32mΓ£ô[0m should accurately process high-value corporate consultations (up to 1 Billion UZS) [36m(0ms)[0m
+    [32mΓ£ô[0m should verify zero discrepancy across heterogeneous batch ledger aggregation [36m(0ms)[0m
+    [32mΓ£ô[0m should reject invalid negative or non-numeric prices with domain errors [36m(0ms)[0m
+
+[1m[TIER 5] Tier 5.5: Deep Link Verification & Route Group Integrity[0m
+    [32mΓ£ô[0m should verify 0 occurrences of leaked Next.js route groups in all links [36m(6ms)[0m
+    [32mΓ£ô[0m should verify 0 occurrences of invalid /dashboard/ route prefixes [36m(9ms)[0m
+    [32mΓ£ô[0m should ensure all internal navigation links map to authentic App Router routes [36m(6ms)[0m
+
+[1m[34m======================================================================[0m
+[1m  TEST EXECUTION SUMMARY[0m
+[1m[34m======================================================================[0m
+  Duration:         265 ms
+  Total Tests:      127
+  [32mPassed Tests:     127[0m
+  [32mFailed Tests:     0[0m
+
+[1m  Tier Breakdown:[0m
+    Tier 1: [32m43/43 passed[0m
+    Tier 2: [32m27/27 passed[0m
+    Tier 3: [32m8/8 passed[0m
+    Tier 4: [32m6/6 passed[0m
+    Tier 5: [32m43/43 passed[0m
+
+[1m[32mΓ£ö ALL E2E TEST SUITES PASSED CLEANLY (100% Pass Rate)[0m
+

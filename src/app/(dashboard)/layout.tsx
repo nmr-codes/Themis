@@ -152,7 +152,7 @@ export default function DashboardLayout({
       <aside
         className={`${
           mobileMenuOpen ? "block" : "hidden"
-        } md:block w-full md:w-64 bg-[#0B132B] text-white md:min-h-screen flex flex-col z-30 border-r border-[#C59B27]/30 transition-all`}
+        } md:block w-full md:w-64 md:shrink-0 bg-[#0B132B] text-white md:min-h-screen flex flex-col z-30 border-r border-[#C59B27]/30 transition-all`}
       >
         {/* Brand */}
         <div className="p-6 border-b border-white/10 hidden md:block">

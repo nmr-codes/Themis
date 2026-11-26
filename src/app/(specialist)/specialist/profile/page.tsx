@@ -478,7 +478,7 @@ export default function SpecialistProfileEditPage() {
                           : "bg-amber-100 text-amber-800"
                       }`}
                     >
-                      {cred.status === "verified" ? "Tasdiqlangan ✓" : "Tekshiruvda"}
+                      {cred.status === "verified" ? "Tasdiqlangan" : "Tekshiruvda"}
                     </Badge>
                   </div>
                 ))}

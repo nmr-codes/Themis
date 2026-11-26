@@ -20,6 +20,7 @@ const isWindows = process.platform === "win32";
 
 const PORT = 3097;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
+let activeBaseUrl = BASE_URL;
 
 // In-Memory Web Storage Simulator
 class LocalStorageMock {
@@ -102,7 +103,7 @@ async function sleep(ms) {
 
 async function makeGetRequest(routePath) {
   return new Promise((resolve, reject) => {
-    const url = new URL(routePath, BASE_URL);
+    const url = new URL(routePath, activeBaseUrl);
     const req = http.request(url, { method: "GET" }, (res) => {
       let raw = "";
       res.on("data", (chunk) => (raw += chunk));
@@ -158,21 +159,37 @@ const secondaryPortalRoutes = [
   { path: "/admin/transactions", name: "Admin Financial & Escrow Transactions" },
 ];
 
-console.log(`Spawning Next.js production server on port ${PORT}...`);
-const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
-const serverProcess = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], {
-  stdio: ["ignore", "pipe", "pipe"],
-  env: { ...process.env, PORT: String(PORT), NODE_ENV: "production" },
-  detached: false,
-});
-
-serverProcess.stderr.on("data", (data) => {
-  // console.error(`[Server stderr] ${data}`);
-});
+let serverProcess = null;
+let isAlreadyLive = false;
 
 try {
-  await waitForServer();
-  console.log(`  ✓ Next.js production server is LIVE at ${BASE_URL}!\n`);
+  const check = await fetch("http://127.0.0.1:3000/", { method: "HEAD" });
+  if (check.status === 200 || check.status === 304) {
+    isAlreadyLive = true;
+    activeBaseUrl = "http://127.0.0.1:3000";
+    console.log(`  ✓ Reusing active production server at ${activeBaseUrl}\n`);
+  }
+} catch {}
+
+if (!isAlreadyLive) {
+  console.log(`Spawning Next.js production server on port ${PORT}...`);
+  const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");
+  serverProcess = spawn(process.execPath, [nextBin, "start", "-p", String(PORT)], {
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, PORT: String(PORT), NODE_ENV: "production" },
+    detached: false,
+  });
+
+  serverProcess.stderr.on("data", (data) => {
+    // console.error(`[Server stderr] ${data}`);
+  });
+}
+
+try {
+  if (!isAlreadyLive) {
+    await waitForServer();
+    console.log(`  ✓ Next.js production server is LIVE at ${activeBaseUrl}!\n`);
+  }
 
   for (const route of secondaryPortalRoutes) {
     await itAsync(`GET ${route.path} -> HTTP 200 (${route.name})`, async () => {
@@ -183,14 +200,16 @@ try {
     });
   }
 } finally {
-  console.log("\nTerminating test Next.js server...");
-  if (isWindows) {
-    spawn("taskkill", ["/pid", String(serverProcess.pid), "/f", "/t"]);
-  } else {
-    serverProcess.kill("SIGTERM");
+  if (serverProcess) {
+    console.log("\nTerminating test Next.js server...");
+    if (isWindows) {
+      spawn("taskkill", ["/pid", String(serverProcess.pid), "/f", "/t"]);
+    } else {
+      serverProcess.kill("SIGTERM");
+    }
+    await sleep(1000);
+    console.log("  ✓ Test server terminated cleanly.\n");
   }
-  await sleep(1000);
-  console.log("  ✓ Test server terminated cleanly.\n");
 }
 
 

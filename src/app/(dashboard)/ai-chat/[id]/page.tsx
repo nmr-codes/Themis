@@ -26,6 +26,7 @@ import {
   Heart,
   Home,
   FileCheck,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -625,7 +626,7 @@ function AIChatDetailContent() {
                                 </p>
                                 <div className="flex items-center gap-2 text-xs font-mono text-slate-500 pt-0.5">
                                   <span className="text-[#C59B27] font-bold">
-                                    ★ {spec.rating_avg} ({spec.rating_count || 12} sharh)
+                                    <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden /> {spec.rating_avg} ({spec.rating_count || 12} sharh)
                                   </span>
                                   <span>•</span>
                                   <span>{formatPrice(spec.services?.[0]?.price || spec.price || 120000)}</span>

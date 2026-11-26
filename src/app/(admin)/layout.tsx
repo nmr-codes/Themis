@@ -88,7 +88,7 @@ export default function AdminLayout({
       <aside
         className={`${
           mobileMenuOpen ? "block" : "hidden"
-        } md:block w-full md:w-68 bg-[#0B132B] text-white border-r border-[#C59B27]/30 flex flex-col z-30 md:min-h-screen`}
+        } md:block w-full md:w-72 md:shrink-0 bg-[#0B132B] text-white border-r border-[#C59B27]/30 flex flex-col z-30 md:min-h-screen`}
       >
         <div className="p-5 border-b border-[#C59B27]/25 flex items-center justify-between">
           <div className="flex items-center gap-2.5">

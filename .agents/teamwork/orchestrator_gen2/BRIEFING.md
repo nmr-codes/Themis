@@ -87,18 +87,19 @@ Elevate Themis (Huquqiy Yordam), a legal consultation platform for Uzbekistan, i
 | challenger_m5_1 | teamwork_challenger | Milestone 5 Challenger 1 | completed (APPROVE) | 3af1c67c-d4bb-4ad1-9299-b2a6b76b6b97 |
 | challenger_m5_2 | teamwork_challenger | Milestone 5 Challenger 2 | completed (APPROVE) | 7876008e-22f7-4dfd-95e6-661d834c90ac |
 | auditor_m5 | teamwork_auditor | Milestone 5 Forensic Auditor | completed (CLEAN) | d17405aa-1e39-41e9-a6a6-0603384a6db0 |
-| challenger_m6_1 | teamwork_challenger | Milestone 6 Challenger 1 (Tier 5 Hardening) | in-progress | 5fcf7d0f-a530-4f6d-949a-69e2888bc0cd |
-| challenger_m6_2 | teamwork_challenger | Milestone 6 Challenger 2 (Live Route Matrix) | in-progress | 6d0e0a39-1cd2-4af1-b346-e319a406b0d8 |
+| challenger_m6_1 | teamwork_challenger | Milestone 6 Challenger 1 (Tier 5 Hardening) | failed (quota) | 5fcf7d0f-a530-4f6d-949a-69e2888bc0cd |
+| challenger_m6_2 | teamwork_challenger | Milestone 6 Challenger 2 (Live Route Matrix) | completed (APPROVE) | 6d0e0a39-1cd2-4af1-b346-e319a406b0d8 |
+| challenger_m6_1_retry | teamwork_challenger | Milestone 6 Challenger 1 Replacement | completed (APPROVE) | 44aafa71-d1ce-4b46-9a6c-d0767603a30a |
 
 ## Succession Status
-- Succession required: no (runtime environment registers 8 specialist subagent types; continuing direct orchestration within global 128 agent budget)
-- Spawn count: 27 / 128
-- Pending subagents: 5fcf7d0f-a530-4f6d-949a-69e2888bc0cd, 6d0e0a39-1cd2-4af1-b346-e319a406b0d8
+- Succession required: no (project complete)
+- Spawn count: 28 / 128
+- Pending subagents: none (all completed)
 - Predecessor: orchestrator (gen1)
-- Successor: none (active orchestrator)
+- Successor: none (completed)
 
 ## Active Timers
-- Heartbeat cron: c441034b-c0db-4d0b-9a42-9a9fe8700a4c/task-248
+- Heartbeat cron: cancelled
 - Safety timer: none
 
 ## Artifact Index

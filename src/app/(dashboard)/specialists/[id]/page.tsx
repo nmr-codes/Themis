@@ -711,7 +711,7 @@ export default function SpecialistProfilePage() {
                   O&apos;rtacha Baho
                 </span>
                 <span className="font-serif text-2xl font-bold text-amber-700 block">
-                  ★ {specialist.rating_avg.toFixed(1)} / 5.0
+                  <Star className="inline h-3.5 w-3.5 fill-current" aria-hidden /> {specialist.rating_avg.toFixed(1)} / 5.0
                 </span>
                 <span className="text-[11px] text-slate-500">A&apos;lo darajali sifat</span>
               </div>
@@ -748,7 +748,7 @@ export default function SpecialistProfilePage() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className="flex text-amber-600 text-sm">
-                          {"★".repeat(rev.rating)}
+                          {Array.from({ length: rev.rating }).map((_, i) => (<Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden />))}
                         </div>
                         <span className="text-xs font-mono font-bold text-slate-700">
                           {rev.rating}.0 / 5.0

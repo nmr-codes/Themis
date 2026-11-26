@@ -52,7 +52,7 @@ export default function AuthLayout({
             </Link>
           </div>
           <p className="text-[10px] text-slate-400">
-            O&apos;zbekiston Respublikasi Adliya Vazirligi va Lex.uz milliy qonunchilik bazasi bilan uyg&apos;unlikda
+            Themis: huquqiy yordam platformasi
           </p>
         </div>
       </div>

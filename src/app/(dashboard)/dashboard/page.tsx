@@ -16,6 +16,7 @@ import {
   ChevronRight,
   CheckCircle2,
   Lock,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -277,7 +278,7 @@ export default function DashboardPage() {
                 <p className="text-xs text-slate-600 line-clamp-1">{spec.education}</p>
 
                 <div className="flex items-center gap-2 mt-2 text-xs text-slate-500">
-                  <span className="text-[#C59B27] font-bold">★ {spec.rating_avg}</span>
+                  <span className="text-[#C59B27] font-bold"><Star className="inline h-3.5 w-3.5 fill-current" aria-hidden /> {spec.rating_avg}</span>
                   <span>({spec.rating_count} sharh)</span>
                   <span>•</span>
                   <span>{spec.experience_years} yil</span>

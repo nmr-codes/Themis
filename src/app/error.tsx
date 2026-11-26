@@ -126,16 +126,13 @@ export default function RootError({ error, reset }: ErrorBoundaryProps) {
               <span>Qayta urinish / Повторить попытку</span>
             </Button>
 
-            <Button
-              variant="outline"
-              asChild
-              className="w-full sm:w-auto border-[#C5A059]/40 bg-white/80 hover:bg-white text-foreground px-6 py-2.5 rounded-lg flex items-center justify-center gap-2 font-medium transition-all"
+            <Link
+              href="/"
+              className="w-full sm:w-auto border border-[#C5A059]/40 bg-white/80 hover:bg-white text-foreground px-6 py-2.5 rounded-lg flex items-center justify-center gap-2 font-medium transition-all text-sm"
             >
-              <Link href="/">
-                <Home className="w-4 h-4 text-gold-600" />
-                <span>Bosh sahifaga qaytish</span>
-              </Link>
-            </Button>
+              <Home className="w-4 h-4 text-gold-600" />
+              <span>Bosh sahifaga qaytish</span>
+            </Link>
           </div>
 
           {/* Direct Support Contacts */}

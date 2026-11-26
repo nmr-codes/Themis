@@ -28,7 +28,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 const PROBE_PORT = Number(process.env.PROBE_PORT || 3096);
-const PROBE_BASE_URL = `http://127.0.0.1:${PROBE_PORT}`;
+let PROBE_BASE_URL = `http://127.0.0.1:${PROBE_PORT}`;
 
 // In-Memory Mock for Web Storage to stress-test persistence functions
 class AdversarialLocalStorageMock {
@@ -641,6 +641,15 @@ console.log(`\n--- Suite 6: Live Next.js Production Server Probes (Port ${PROBE_
 let serverProcess = null;
 
 async function startProductionServer() {
+  try {
+    const check = await fetch("http://127.0.0.1:3000/", { method: "HEAD" });
+    if (check.status === 200 || check.status === 304) {
+      PROBE_BASE_URL = "http://127.0.0.1:3000";
+      console.log(`  ✓ Reusing active production server at ${PROBE_BASE_URL}\n`);
+      return;
+    }
+  } catch {}
+
   return new Promise((resolve, reject) => {
     console.log(`  Starting Next.js production server on port ${PROBE_PORT}...`);
     const nextBin = path.join(rootDir, "node_modules", "next", "dist", "bin", "next");

@@ -354,7 +354,7 @@ export default function ConsultationDetailPage() {
                   Siz qoldirgan baho:
                 </span>
                 <span className="text-[#C59B27] font-bold text-xs flex items-center gap-1">
-                  {"★".repeat(consultation.user_rating || 5)}
+                  {Array.from({ length: consultation.user_rating || 5 }).map((_, i) => (<Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden />))}
                   <span className="text-slate-500 font-normal">
                     ({consultation.user_rating || 5}/5)
                   </span>
@@ -396,7 +396,7 @@ export default function ConsultationDetailPage() {
               className="gap-1.5 text-xs bg-white border border-[#C59B27]/40 hover:bg-[#FAF0D9]/50 text-[#0B132B]"
             >
               <Star className="h-4 w-4 text-[#C59B27] fill-[#C59B27]" />
-              {consultation.has_review ? "Baho berildi ✓" : "Baho va Sharh Qoldirish"}
+              {consultation.has_review ? "Baho berildi" : "Baho va Sharh Qoldirish"}
             </Button>
           </div>
         </CardContent>

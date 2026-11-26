@@ -29,7 +29,7 @@ export default function RootLoading() {
               Huquqiy ma&apos;lumotlar yuklanmoqda...
             </h2>
             <p className="text-xs text-muted-foreground font-sans">
-              O&apos;zbekiston Respublikasi Adliya axborot tizimi va Lex.uz qonunchilik bazasi bilan sinxronlashtirilmoqda
+              Yuklanmoqda
             </p>
           </div>
         </div>

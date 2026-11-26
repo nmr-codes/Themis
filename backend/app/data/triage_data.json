@@ -1,0 +1,717 @@
+{
+ "rules": {
+  "criminal": {
+   "phrases": [
+    "jinoyat ishi",
+    "jinoiy javobgarlik",
+    "tergov harakatlari",
+    "dastlabki tergov",
+    "sudlanuvchi",
+    "qamoqqa olish",
+    "ehtiyot chorasi",
+    "firibgarlik",
+    "o'g'irlik",
+    "pora olish",
+    "pora berish",
+    "mansab vakolatini suiiste'mol",
+    "zo'ravonlik",
+    "tovlamachilik",
+    "tan jarohati",
+    "surishtiruv",
+    "ichki ishlar",
+    "militsiya",
+    "iib",
+    "жиноят иши",
+    "жиноий жавобгарлик",
+    "тергов",
+    "қамоқ",
+    "фирибгарлик",
+    "ўғрилик",
+    "пора"
+   ],
+   "tokens": [
+    "jinoyat",
+    "firibgar",
+    "firibgarlik",
+    "tergov",
+    "qamoq",
+    "sudlanuvchi",
+    "o'g'irlik",
+    "pora",
+    "mahbus",
+    "gumondor",
+    "ayblanuvchi",
+    "jinoiy",
+    "жиноят",
+    "тергов",
+    "қамоқ",
+    "судланувчи",
+    "ўғрилик",
+    "пора",
+    "айбланувчи"
+   ],
+   "weight": 12
+  },
+  "tax": {
+   "phrases": [
+    "soliq inspektsiyasi",
+    "soliq inspeksiyasi",
+    "soliq tekshiruvi",
+    "soliq qarzi",
+    "soliq imtiyozi",
+    "daromad solig'i",
+    "qo'shilgan qiymat solig'i",
+    "soliq deklaratsiyasi",
+    "inkasso topshiriqnomasi",
+    "soliq ma'muriyatchiligi",
+    "ijara soliq",
+    "my soliq",
+    "bojxona boji",
+    "солиқ инспекцияси",
+    "солиқ қарзи",
+    "даромад солиғи",
+    "солиқ декларацияси",
+    "божхона"
+   ],
+   "tokens": [
+    "soliq",
+    "soliqlar",
+    "ndfl",
+    "nds",
+    "qqs",
+    "penya",
+    "inkasso",
+    "deklaratsiya",
+    "bojxona",
+    "солиқ",
+    "пеня",
+    "инкассо",
+    "декларация",
+    "ндс",
+    "ндфл",
+    "божхона"
+   ],
+   "weight": 10
+  },
+  "family": {
+   "phrases": [
+    "nikohdan ajralish",
+    "nikohdan ajratish",
+    "nikohdan ajrashish",
+    "ajrashish",
+    "ajrashmoqchiman",
+    "aliment undirish",
+    "aliment to'lash",
+    "voyaga yetmagan bola",
+    "bola ta'minoti",
+    "bolaning yashash joyi",
+    "ota-onalik huquqi",
+    "vasiylik va homiylik",
+    "nikoh shartnomasi",
+    "er-xotin mol-mulki",
+    "er-xotin mulkini taqsimlash",
+    "ajrashishda mulkni taqsimlash",
+    "birgalikdagi umumiy mulk",
+    "fhdyo",
+    "zags",
+    "никоҳдан ажралиш",
+    "ажрашиш",
+    "алимент ундириш",
+    "алимент тўлаш",
+    "бола таъминоти",
+    "никоҳ шартномаси"
+   ],
+   "tokens": [
+    "nikoh",
+    "ajralish",
+    "ajrashish",
+    "ajrim",
+    "aliment",
+    "vasiylik",
+    "homiylik",
+    "farzand",
+    "farzandlar",
+    "er-xotin",
+    "никоҳ",
+    "ажралиш",
+    "ажрашиш",
+    "ажрим",
+    "алимент",
+    "васийлик",
+    "фарзанд"
+   ],
+   "weight": 10
+  },
+  "housing": {
+   "phrases": [
+    "uy-joy",
+    "turar joy",
+    "uyni bo'shatish",
+    "uydan chiqarish",
+    "uyga kiritish",
+    "ijara shartnomasi",
+    "garov puli",
+    "ijara haqi",
+    "depozit puli",
+    "ko'chmas mulk",
+    "propiska",
+    "doimiy ro'yxat",
+    "turar joydan mahrum",
+    "yashash huquqi",
+    "ko'p kvartirali uy",
+    "kvartira ijarasi",
+    "уй-жой",
+    "турар жой",
+    "ижара шартномаси",
+    "уйдан чиқариш",
+    "уйга киритиш"
+   ],
+   "tokens": [
+    "uy-joy",
+    "ijara",
+    "ijarachi",
+    "kvartira",
+    "propiska",
+    "depozit",
+    "xonadon",
+    "uyim",
+    "uyimiz",
+    "uydan",
+    "uyga",
+    "uyni",
+    "uyda",
+    "hovli",
+    "ижара",
+    "квартира",
+    "прописка",
+    "депозит",
+    "хонадон",
+    "ҳовли"
+   ],
+   "weight": 10
+  },
+  "property": {
+   "phrases": [
+    "meros ochilishi",
+    "meros qoldiruvchi",
+    "meros guvohnomasi",
+    "vasiyatnoma",
+    "merosxo'r",
+    "meros taqsimoti",
+    "mulk huquqi",
+    "egalik huquqi",
+    "xususiylashtirish",
+    "davlat ro'yxati",
+    "mulkni bo'lish",
+    "ulush ajratish",
+    "ulushni ajratish",
+    "yer uchastkasi",
+    "chegara nizosi",
+    "kadastr nizosi",
+    "kadastr hujjatlari",
+    "kadastr hujjati",
+    "yer nizosi",
+    "uchastka",
+    "ko'chmas mulk",
+    "ko'chmas mulkni taqsimlash",
+    "ko'chmas mulkni bo'lish",
+    "mulk taqsimoti",
+    "mulkni taqsimlash",
+    "mulkiy nizo",
+    "ko'chmas mulk huquqi",
+    "мерос гувоҳномаси",
+    "васиятнома",
+    "меросхўр",
+    "мулк ҳуқуқи",
+    "ер участкаси",
+    "кадастр",
+    "кўчмас мулк",
+    "кўчмас мулкни тақсимлаш",
+    "мулк тақсимоти",
+    "мулкни бўлиш",
+    "улуш ажратиш"
+   ],
+   "tokens": [
+    "meros",
+    "vasiyatnoma",
+    "merosxo'r",
+    "merosiy",
+    "merosxo'rlar",
+    "xususiylashtirish",
+    "yer",
+    "uchastka",
+    "chegara",
+    "kadastr",
+    "mulk",
+    "mulkim",
+    "yerim",
+    "ko'chmas",
+    "ulush",
+    "mulkni",
+    "mulkning",
+    "ulushni",
+    "ulushlar",
+    "мерос",
+    "васиятнома",
+    "меросхўр",
+    "ер",
+    "мулк",
+    "кадастр",
+    "улуш",
+    "кўчмас",
+    "мулкни"
+   ],
+   "weight": 11
+  },
+  "labor": {
+   "phrases": [
+    "ish haqi",
+    "ish haqim",
+    "ish beruvchi",
+    "ish beruvchim",
+    "ishdan bo'shatish",
+    "ishdan bo'shatishdi",
+    "ishdan bo'shatishgan",
+    "noqonuniy bo'shatish",
+    "ishga tiklash",
+    "ishga qabul",
+    "mehnat shartnomasi",
+    "mehnat daftarchasi",
+    "mehnat ta'tili",
+    "mehnat kodeksi",
+    "mehnat nizosi",
+    "oylik maosh",
+    "maoshim",
+    "oyligim",
+    "ish joyi",
+    "mehnat inspeksiyasi",
+    "kasallik varaqasi",
+    "dekret puli",
+    "moddiy javobgarlik",
+    "majburiy progul",
+    "ortiqcha ishlash",
+    "kompensatsiya to'lash",
+    "иш ҳақи",
+    "иш берувчи",
+    "ишдан бўшатиш",
+    "ишга тиклаш",
+    "меҳнат шартномаси",
+    "меҳнат дафтарчаси",
+    "ойлик маош",
+    "меҳнат инспекцияси"
+   ],
+   "tokens": [
+    "mehnat",
+    "ishberuvchi",
+    "maosh",
+    "oylik",
+    "ta'til",
+    "ishsizlik",
+    "hayfsan",
+    "progul",
+    "ishdan",
+    "ishim",
+    "bo'shatish",
+    "bo'shatishdi",
+    "bo'shatildi",
+    "ishga",
+    "xodim",
+    "меҳнат",
+    "маош",
+    "ойлик",
+    "таътил",
+    "ишсизлик",
+    "ишдан",
+    "бўшатишди",
+    "ходим"
+   ],
+   "weight": 10
+  },
+  "business": {
+   "phrases": [
+    "tadbirkorlik faoliyati",
+    "mchj ta'sischisi",
+    "ustav fondi",
+    "ulushni sotish",
+    "korxona balansi",
+    "iqtisodiy sud",
+    "bankrotlik",
+    "litsenziya olish",
+    "yakka tartibdagi tadbirkor",
+    "yatt",
+    "firma ochish",
+    "kontragent balansi",
+    "sverka akti",
+    "tijorat shartnomasi",
+    "тадбиркорлик фаолияти",
+    "мчж",
+    "иқтисодий суд",
+    "банкротлик"
+   ],
+   "tokens": [
+    "tadbirkor",
+    "mchj",
+    "ta'sischi",
+    "ustav",
+    "bankrot",
+    "bankrotlik",
+    "firma",
+    "tijorat",
+    "тадбиркор",
+    "мчж",
+    "таъсисчи",
+    "устав",
+    "банкрот",
+    "фирма"
+   ],
+   "weight": 9
+  },
+  "contract": {
+   "phrases": [
+    "shartnoma shartlari",
+    "shartnomani buzish",
+    "shartnomani bekor qilish",
+    "majburiyatni bajarmaslik",
+    "yetkazib berish shartnomasi",
+    "qarz shartnomasi",
+    "qarz tilxati",
+    "tilxat asosida",
+    "oldi-sotdi shartnomasi",
+    "neustoyka undirish",
+    "boy berilgan foyda",
+    "fors-major",
+    "shartnoma kelishuvi",
+    "kelishuv tuzish",
+    "tijorat kelishuvi",
+    "шартнома шартлари",
+    "шартномани бекор қилиш",
+    "қарз шартномаси",
+    "тилхат"
+   ],
+   "tokens": [
+    "shartnoma",
+    "kontrakt",
+    "tilxat",
+    "pretenziya",
+    "neustoyka",
+    "majburiyat",
+    "kelishuv",
+    "shartnomasi",
+    "шартнома",
+    "контракт",
+    "тилхат",
+    "неустойка",
+    "мажбурият"
+   ],
+   "weight": 9
+  },
+  "civil": {
+   "phrases": [
+    "fuqarolik huquqi",
+    "zararni qoplash",
+    "moddiy zarar",
+    "ma'naviy zarar",
+    "iste'molchilar huquqi",
+    "iste'molchi huquqi",
+    "kafolat muddati",
+    "tovarni almashtirish",
+    "tibbiy xato",
+    "noto'g'ri tashxis",
+    "shifoxona zarari",
+    "jarrohlik zarari",
+    "sog'liqqa zarar",
+    "majburiy sug'urta",
+    "sug'urta to'lovi",
+    "фуқаролик ҳуқуқи",
+    "моддий зарар",
+    "маънавий зарар",
+    "истеъмолчи",
+    "тиббий хато"
+   ],
+   "tokens": [
+    "zarar",
+    "iste'molchi",
+    "kafolat",
+    "tashxis",
+    "shifoxona",
+    "sug'urta",
+    "tovarni",
+    "фуқаролик",
+    "зарар",
+    "истеъмолчи",
+    "кафолат",
+    "ташхис"
+   ],
+   "weight": 8
+  },
+  "administrative": {
+   "phrases": [
+    "ma'muriy javobgarlik",
+    "ma'muriy bayonnoma",
+    "ma'muriy protokol",
+    "ma'muriy sud",
+    "yo'l harakati qoidasi",
+    "yhx jarimasi",
+    "radar jarimasi",
+    "hokimiyat qarori",
+    "davlat organi qarori",
+    "mansabdor shaxs xatti-harakati",
+    "litsenziyani to'xtatish",
+    "маъмурий жавобгарлик",
+    "маъмурий баённома",
+    "маъмурий суд",
+    "йўл ҳаракати"
+   ],
+   "tokens": [
+    "ma'muriy",
+    "protokol",
+    "jarima",
+    "radar",
+    "yhx",
+    "mjtk",
+    "msik",
+    "маъмурий",
+    "протокол",
+    "жарима",
+    "радар"
+   ],
+   "weight": 9
+  }
+ },
+ "citations": {
+  "labor": [
+   {
+    "title": "O'zbekiston Respublikasi Yangi Mehnat Kodeksi",
+    "article": "161, 244-moddalar",
+    "url": "https://lex.uz/docs/6257288",
+    "quote": "Ish beruvchi xodimga ish haqini o'z vaqtida to'lashi, shuningdek ishdan bo'shatish asoslarini qonuniy rasmiylashtirishi shart."
+   },
+   {
+    "title": "Yagona milliy mehnat tizimi (my.mehnat.uz)",
+    "article": "Elektron mehnat daftarchasi tartibi",
+    "url": "https://my.mehnat.uz"
+   },
+   {
+    "title": "O'zbekiston Respublikasi Yangi Mehnat Kodeksi",
+    "article": "333-modda (Kechiktirilgan to'lovlar uchun moddiy javobgarlik)",
+    "url": "https://lex.uz/docs/6257288"
+   }
+  ],
+  "family": [
+   {
+    "title": "O'zbekiston Respublikasi Oila Kodeksi",
+    "article": "96, 99, 115-moddalar",
+    "url": "https://lex.uz/docs/104720",
+    "quote": "Voyaga yetmagan bolalarga aliment undirish: bir bola uchun daromadning to'rtdan bir qismi (1/4), ikki bola uchun uchdan bir qismi (1/3) miqdorida belgilanadi."
+   },
+   {
+    "title": "Sud hujjatlari va boshqa organlar hujjatlarini ijro etish to'g'risida Qonun",
+    "article": "MIB vakolatlari va ijro varaqlari tartibi",
+    "url": "https://lex.uz/docs/40849"
+   }
+  ],
+  "housing": [
+   {
+    "title": "O'zbekiston Respublikasi Fuqarolik Kodeksi",
+    "article": "574, 600-moddalar",
+    "url": "https://lex.uz/docs/180552",
+    "quote": "Ko'chmas mulk ijarasi shartnomasi yozma shaklda tuzilishi va Soliq organlarida (ijara.soliq.uz) hisobga qo'yilishi shart."
+   },
+   {
+    "title": "O'zbekiston Respublikasi Uy-joy Kodeksi",
+    "article": "13, 86-moddalar",
+    "url": "https://lex.uz/docs/106136",
+    "quote": "Turar joydan foydalanish huquqiga ega bo'lgan fuqarolarni uydan faqat sud tartibida chiqarishga yo'l qo'yiladi."
+   }
+  ],
+  "criminal": [
+   {
+    "title": "O'zbekiston Respublikasi Jinoyat-protsessual Kodeksi",
+    "article": "46, 48, 50-moddalar",
+    "url": "https://lex.uz/docs/111460",
+    "quote": "Gumon qilinuvchi yoki ayblanuvchi so'roq qilinishdan oldin advokat bilan xoli uchrashish va ko'rsatma berishdan bosh tortish huquqiga ega."
+   },
+   {
+    "title": "O'zbekiston Respublikasi Jinoyat Kodeksi",
+    "article": "168, 169-moddalar",
+    "url": "https://lex.uz/docs/111453"
+   },
+   {
+    "title": "O'zbekiston Respublikasi Konstitutsiyasi",
+    "article": "28-modda",
+    "url": "https://lex.uz/docs/6445145",
+    "quote": "Aybsizlik prezumpsiyasi: aybdorligi qonunda nazarda tutilgan tartibda oshkora sud muhokamasi yo'li bilan isbotlanmaguncha u aybsiz hisoblanadi."
+   }
+  ],
+  "administrative": [
+   {
+    "title": "O'zbekiston Respublikasining Ma'muriy javobgarlik to'g'risidagi kodeksi (MJtK)",
+    "article": "49, 314, 315-moddalar",
+    "url": "https://lex.uz/docs/97661",
+    "quote": "Ma'muriy huquqbuzarlik to'g'risidagi bayonnoma va jarima qarori ustidan 10 kun ichida shikoyat berilishi mumkin."
+   },
+   {
+    "title": "Ma'muriy sud ishlarini yuritish to'g'risidagi kodeks (MSIK)",
+    "article": "27, 185-moddalar",
+    "url": "https://lex.uz/docs/3516618"
+   }
+  ],
+  "tax": [
+   {
+    "title": "O'zbekiston Respublikasi Soliq Kodeksi",
+    "article": "22, 134, 219-moddalar",
+    "url": "https://lex.uz/docs/4674902",
+    "quote": "Jismoniy va yuridik shaxslar asossiz hisoblangan soliqlar va penya choralariga nisbatan e'tiroz bildirish huquqiga ega."
+   },
+   {
+    "title": "O'zbekiston Respublikasi Bojxona Kodeksi",
+    "article": "17, 260, 289-moddalar",
+    "url": "https://lex.uz/docs/2876354"
+   }
+  ],
+  "business": [
+   {
+    "title": "Tadbirkorlik faoliyati erkinligining kafolatlari to'g'risida Qonun",
+    "article": "5, 42-moddalar",
+    "url": "https://lex.uz/docs/2006777",
+    "quote": "Davlat organlarining tadbirkorlik subyektlari qonuniy faoliyatiga noqonuniy aralashishi yoki to'sqinlik qilishi javobgarlikka sabab bo'ladi."
+   },
+   {
+    "title": "O'zbekiston Respublikasining Fuqarolik Kodeksi",
+    "article": "353, 382-moddalar",
+    "url": "https://lex.uz/docs/111189"
+   }
+  ],
+  "property": [
+   {
+    "title": "O'zbekiston Respublikasi Fuqarolik Kodeksi (Mulk va Meros)",
+    "article": "1112, 1141, 1146-moddalar",
+    "url": "https://lex.uz/docs/180552",
+    "quote": "Meros ochilgan kundan boshlab 6 oy ichida notarial idoraga merosni qabul qilish to'g'risida ariza berilishi lozim."
+   },
+   {
+    "title": "Ko'chmas mulkka bo'lgan huquqlarni davlat ro'yxatidan o'tkazish to'g'risida Qonun",
+    "article": "8, 12-moddalar",
+    "url": "https://lex.uz/docs/6290073"
+   }
+  ],
+  "contract": [
+   {
+    "title": "O'zbekiston Respublikasining Fuqarolik Kodeksi",
+    "article": "353, 382, 385, 732, 735-moddalar",
+    "url": "https://lex.uz/docs/111189",
+    "quote": "Shartnoma bo'yicha majburiyatlar lozim darajada va belgilangan muddatda bajarilishi shart. Tilxat qarz majburiyatini tasdiqlovchi qonuniy dalil hisoblanadi."
+   }
+  ],
+  "civil": [
+   {
+    "title": "O'zbekiston Respublikasining Fuqarolik Kodeksi",
+    "article": "8, 14, 382, 985-moddalar",
+    "url": "https://lex.uz/docs/111189",
+    "quote": "Fuqarolik huquqlari qonun bilan himoya qilinadi. Yetkazilgan moddiy va ma'naviy zarar to'liq hajmda undiriladi."
+   }
+  ]
+ },
+ "analyses": {
+  "criminal": {
+   "issue_statement": "Jinoyat ishlari, dastlabki tergov yoki surishtiruv organlari harakatlari ustidan shikoyat.",
+   "substantive_analysis": "O'zbekiston Respublikasi Konstitutsiyasining 28-moddasiga asosan aybsizlik prezumpsiyasi amal qiladi. Gumon qilinuvchi yoki ayblanuvchi so'roq qilinishdan oldin advokat bilan xoli uchrashish va ko'rsatma berishdan bosh tortish huquqiga ega.",
+   "action_steps": [
+    "Surishtiruvchi yoki tergovchidan prosessual maqomingizni rasman aniqlang.",
+    "Tergov harakatlarida mustaqil advokat ishtirokini talab qiling.",
+    "Asossiz ayblov yoki bosim yuzasidan prokuratura organlariga shikoyat arizasi yuboring."
+   ],
+   "content_template": "Murojaatingiz **Jinoyat huquqi** sohasiga tegishli.\n\n**Dastlabki himoya tushuntirishi:**\nO'zbekiston Respublikasi Konstitutsiyasining 28-moddasiga asosan aybsizlik prezumpsiyasi amal qiladi. Gumon qilinuvchi yoki ayblanuvchi so'roq qilinishdan oldin advokat bilan xoli uchrashish va ko'rsatma berishdan bosh tortish huquqiga ega.\n\n**Amaliy himoya bosqichlari:**\n1. Surishtiruvchi yoki tergovchidan prosessual maqomingizni rasman aniqlang.\n2. Tergov harakatlarida mustaqil advokat ishtirokini talab qiling.\n3. Asossiz ayblov yoki bosim yuzasidan prokuratura organlariga shikoyat arizasi yuboring."
+  },
+  "tax": {
+   "issue_statement": "Soliq majburiyatlari, deklaratsiya, hisoblangan penyalar yoki bojxona to'lovlari bo'yicha nizo.",
+   "substantive_analysis": "O'zbekiston Respublikasi Soliq kodeksiga asosan jismoniy va yuridik shaxslar soliq imtiyozlaridan foydalanish va asossiz hisoblangan soliqlarga nisbatan e'tiroz bildirish huquqiga ega.",
+   "action_steps": [
+    "Soliq organining talabnomasi yoki inkasso topshiriqnomasini soliq.uz orqali ko'zdan kechiring.",
+    "Hisob-kitoblar bo'yicha soliq inspeksiyasiga solishtirma dalolatnoma (sverka akti) tuzishni so'rang.",
+    "Nizo hal bo'lmasa, iqtisodiy sudga yoki Biznes-ombudsmanga murojaat qiling."
+   ],
+   "content_template": "Murojaatingiz **Soliq huquqi** sohasiga tegishli.\n\n**Dastlabki tushuntirish:**\nO'zbekiston Respublikasi Soliq kodeksiga asosan jismoniy va yuridik shaxslar soliq imtiyozlaridan foydalanish va asossiz hisoblangan soliqlarga nisbatan e'tiroz bildirish huquqiga ega.\n\n**Amaliy qadamlar:**\n1. Soliq organining talabnomasi yoki inkasso topshiriqnomasini soliq.uz orqali ko'zdan kechiring.\n2. Hisob-kitoblar bo'yicha soliq inspeksiyasiga solishtirma dalolatnoma (sverka akti) tuzishni so'rang.\n3. Nizo hal bo'lmasa, iqtisodiy sudga yoki Biznes-ombudsmanga murojaat qiling."
+  },
+  "family": {
+   "issue_statement": "Nikohdan ajralish, voyaga yetmagan bolalar ta'minoti va aliment undirish tartibi bo'yicha huquqiy murojaat.",
+   "substantive_analysis": "O'zbekiston Respublikasi Oila kodeksiga muvofiq, voyaga yetmagan bolalarga aliment undirish sud buyrug'i yoki da'vo tartibida hal qilinadi. Bir bola uchun ota-ona daromadining to'rtdan bir qismi (1/4), ikki bola uchun uchdan bir qismi (1/3) miqdorida aliment belgilanadi.",
+   "action_steps": [
+    "Bolaning tug'ilganlik haqidagi guvohnomasi va nikoh guvohnomasini tayyorlang.",
+    "Sud buyrug'i chiqarish uchun tuman fuqarolik sudiga ariza bering.",
+    "Mulk taqsimoti yoki bolaning yashash joyi bo'yicha nizo bo'lsa, mutaxassis advokat ko'magi tavsiya etiladi."
+   ],
+   "content_template": "Sizning murojaatingiz **Oila huquqi** (nikohdan ajralish va alimentlar) sohasiga tegishli.\n\n**Dastlabki tushuntirish:**\nO'zbekiston Respublikasi Oila kodeksiga muvofiq, voyaga yetmagan bolalarga aliment undirish sud buyrug'i yoki da'vo tartibida hal qilinadi. Bir bola uchun ota-ona daromadining to'rtdan bir qismi (1/4), ikki bola uchun uchdan bir qismi (1/3) miqdorida aliment belgilanadi.\n\n**Keyingi qadamlar:**\n1. Bolaning tug'ilganlik haqidagi guvohnomasi va nikoh guvohnomasini tayyorlang.\n2. Sud buyrug'i chiqarish uchun tuman fuqarolik sudiga ariza bering.\n3. Mulk taqsimoti yoki bolaning yashash joyi bo'yicha nizo bo'lsa, mutaxassis advokat ko'magi tavsiya etiladi."
+  },
+  "housing": {
+   "issue_statement": "Uy-joy, ijara shartnomasi shartlarini buzish, garov depozitini qaytarish yoki turar joydan majburiy chiqarish masalasi.",
+   "substantive_analysis": "Ko'chmas mulk ijarasi Soliq organlarida (ijara.soliq.uz) hisobga qo'yilishi shart. Ijara shartnomasida muddat, to'lov miqdori va shartnomani bekor qilish shartlari aniq belgilangan bo'lishi lozim. Taraflardan biri shartnomani muddatidan oldin bekor qilmoqchi bo'lsa, ikkinchi tarafni oldindan xabardor qilishi lozim.",
+   "action_steps": [
+    "Ijara shartnomasi va to'lov kvitansiyalarini tekshiring.",
+    "Shartnomani soliq bazasida ro'yxatdan o'tganligini aniqlang.",
+    "Nizoli holatda mutaxassis advokat orqali ogohlantirish xati yuboring."
+   ],
+   "content_template": "Sizning murojaatingiz **Uy-joy va ijara huquqi** sohasiga tegishli.\n\n**Dastlabki tushuntirish:**\nKo'chmas mulk ijarasi Soliq organlarida (ijara.soliq.uz) hisobga qo'yilishi shart. Ijara shartnomasida muddat, to'lov miqdori va shartnomani bekor qilish shartlari aniq belgilangan bo'lishi lozim. Taraflardan biri shartnomani muddatidan oldin bekor qilmoqchi bo'lsa, ikkinchi tarafni oldindan xabardor qilishi lozim.\n\n**Keyingi qadamlar:**\n1. Ijara shartnomasi va to'lov kvitansiyalarini tekshiring.\n2. Shartnomani soliq bazasida ro'yxatdan o'tganligini aniqlang.\n3. Nizoli holatda mutaxassis advokat orqali ogohlantirish xati yuboring."
+  },
+  "property": {
+   "issue_statement": "Meros ochilishi, vasiyatnoma bo'yicha ulush ajratish yoki mulk huquqini e'tirof etish masalasi.",
+   "substantive_analysis": "O'zbekiston Respublikasi Fuqarolik kodeksiga binoan meros ochilgan kundan boshlab 6 oylik muddat ichida notariusga murojaat qilinishi kerak. O'tkazib yuborilgan muddat faqat uzrli sabablar mavjud bo'lganda sud orqali tiklanadi.",
+   "action_steps": [
+    "Meros qoldiruvchining o'lim haqidagi guvohnomasi va qarindoshlik hujjatlarini to'plang.",
+    "Oxirgi yashash joyidagi notarial idoraga merosni qabul qilish arizasini topshiring.",
+    "Boshqa merosxo'rlar bilan nizo yuzaga kelsa, fuqarolik sudiga meros taqsimoti bo'yicha da'vo kiritish uchun advokat bilan maslahatlashing."
+   ],
+   "content_template": "Murojaatingiz **Mulk va meros huquqi** sohasiga tegishli.\n\n**Dastlabki tushuntirish:**\nO'zbekiston Respublikasi Fuqarolik kodeksiga binoan meros ochilgan kundan boshlab 6 oylik muddat ichida notariusga murojaat qilinishi kerak. O'tkazib yuborilgan muddat faqat uzrli sabablar mavjud bo'lganda sud orqali tiklanadi.\n\n**Amaliy qadamlar:**\n1. Meros qoldiruvchining o'lim haqidagi guvohnomasi va qarindoshlik hujjatlarini to'plang.\n2. Oxirgi yashash joyidagi notarial idoraga merosni qabul qilish arizasini topshiring.\n3. Boshqa merosxo'rlar bilan nizo yuzaga kelsa, fuqarolik sudiga meros taqsimoti bo'yicha da'vo kiritish uchun advokat bilan maslahatlashing."
+  },
+  "labor": {
+   "issue_statement": "Fuqaro tomonidan ish beruvchi bilan mehnat munosabatlarida ish haqi to'lanmasligi yoki asossiz ishdan bo'shatish to'g'risida huquqiy nizo bildirilgan.",
+   "substantive_analysis": "O'zbekiston Respublikasi Mehnat kodeksiga binoan, ish beruvchi xodimga ish haqini o'z vaqtida to'lashi, shuningdek ishdan bo'shatish asoslarini qonuniy rasmiylashtirishi shart. Noqonuniy bo'shatilgan yoki oylik to'lanmagan taqdirda xodim Davlat mehnat inspeksiyasiga yoki Fuqarolik ishlari bo'yicha tuman sudiga murojaat qilish huquqiga ega.",
+   "action_steps": [
+    "Ish beruvchiga oylik maoshni to'lash bo'yicha yozma talabnoma yuborish va kirish raqamini olish.",
+    "Mehnat shartnomasi, hisob-kitob varaqalari va buyruq nusxalarini to'plash.",
+    "Nizo bartaraf etilmasa, malakali mehnat advokati bilan onlayn maslahatlashib, sudga da'vo arizasi tayyorlash."
+   ],
+   "content_template": "Sizning murojaatingiz **Mehnat huquqi** sohasiga tegishli.\n\n**Dastlabki huquqiy tushuntirish:**\nO'zbekiston Respublikasi Mehnat kodeksiga binoan, ish beruvchi xodimga ish haqini o'z vaqtida to'lashi, shuningdek ishdan bo'shatish asoslarini qonuniy rasmiylashtirishi shart. Noqonuniy bo'shatilgan yoki oylik to'lanmagan taqdirda xodim Davlat mehnat inspeksiyasiga yoki Fuqarolik ishlari bo'yicha tuman sudiga murojaat qilish huquqiga ega.\n\n**Tavsiya etiladigan amaliy qadamlar:**\n1. Ish beruvchiga oylik maoshni to'lash bo'yicha yozma talabnoma yuborish va kirish raqamini olish.\n2. Mehnat shartnomasi, hisob-kitob varaqalari va buyruq nusxalarini to'plash.\n3. Nizo bartaraf etilmasa, malakali mehnat advokati bilan onlayn maslahatlashib, sudga da'vo arizasi tayyorlash."
+  },
+  "business": {
+   "issue_statement": "Tadbirkorlik faoliyati, korxona ta'sischilari o'rtasidagi nizo yoki kontragentlar bilan hisob-kitob.",
+   "substantive_analysis": "Tadbirkorlik faoliyati erkinligining kafolatlari to'g'risidagi qonunchilikka binoan davlat organlarining noqonuniy tekshiruvlari va harakatlari ustidan Biznes-ombudsmanga shikoyat qilish mumkin.",
+   "action_steps": [
+    "Ta'sis hujjatlari, ustav va o'zaro bitimlarni yuridik ekspertizadan o'tkazing.",
+    "Kontragentga pretenziya (talabnoma) xati yuboring.",
+    "Iqtisodiy sudga da'vo arizasi tayyorlang."
+   ],
+   "content_template": "Murojaatingiz **Tadbirkorlik huquqi** sohasiga tegishli.\n\n**Dastlabki tushuntirish:**\nTadbirkorlik faoliyati erkinligining kafolatlari to'g'risidagi qonunchilikka binoan davlat organlarining noqonuniy tekshiruvlari va harakatlari ustidan Biznes-ombudsmanga shikoyat qilish mumkin.\n\n**Amaliy qadamlar:**\n1. Ta'sis hujjatlari, ustav va o'zaro bitimlarni yuridik ekspertizadan o'tkazing.\n2. Kontragentga pretenziya (talabnoma) xati yuboring.\n3. Iqtisodiy sudga da'vo arizasi tayyorlang."
+  },
+  "contract": {
+   "issue_statement": "Shartnoma majburiyatlarini bajarmaslik, tilxat bo'yicha qarzni qaytarish yoki zararni qoplash.",
+   "substantive_analysis": "Fuqarolik kodeksiga ko'ra taraflar tuzilgan shartnoma shartlariga qat'iy rioya etishlari shart. Pul qarz berilgan taqdirda tilxat qonuniy dalil kuchi ega bo'lib, sud orqali qarz va uning ustiga penya undirilishiga asos bo'ladi.",
+   "action_steps": [
+    "Qarz tilxati yoki yetkazib berish shartnomasining asl nusxasini saqlang.",
+    "Qarzdorga rasmiy yozma ogohlantirish (talabnoma) yuboring.",
+    "Talab bajarilmasa, sud buyrug'i yoki da'vo tartibida fuqarolik/iqtisodiy sudga murojaat qiling."
+   ],
+   "content_template": "Murojaatingiz **Shartnoma va majburiyat huquqi** sohasiga tegishli.\n\n**Dastlabki tushuntirish:**\nFuqarolik kodeksiga ko'ra taraflar tuzilgan shartnoma shartlariga qat'iy rioya etishlari shart. Pul qarz berilgan taqdirda tilxat qonuniy dalil kuchi ega bo'lib, sud orqali qarz va uning ustiga penya undirilishiga asos bo'ladi.\n\n**Amaliy qadamlar:**\n1. Qarz tilxati yoki yetkazib berish shartnomasining asl nusxasini saqlang.\n2. Qarzdorga rasmiy yozma ogohlantirish (talabnoma) yuboring.\n3. Talab bajarilmasa, sud buyrug'i yoki da'vo tartibida fuqarolik/iqtisodiy sudga murojaat qiling."
+  },
+  "civil": {
+   "issue_statement": "Umumiy fuqarolik huquqiy munosabatlari, shartnomaviy majburiyatlar va yetkazilgan zarar.",
+   "substantive_analysis": "Fuqarolik munosabatlarida tuzilgan shartnomalar, bitimlar va majburiyatlar O'zbekiston Respublikasi Fuqarolik kodeksiga muvofiq ijro etilishi shart. Huquqingiz buzilgan deb hisoblasangiz, dalillar (shartnoma, yozishmalar, to'lov cheklari) asosida da'vo bildirish huquqiga egasiz.",
+   "action_steps": [
+    "Mavjud barcha yozma va elektron dalillarni to'plang.",
+    "Ikkinchi tarafga huquqbuzarlikni bartaraf etish yuzasidan talabnoma yuboring.",
+    "Nizo tinch yo'l bilan hal etilmasa, tuman fuqarolik sudiga da'vo arizasi kiriting."
+   ],
+   "content_template": "Murojaatingiz qabul qilindi. Bu masala bo'yicha **Fuqarolik huquqi** normalari qo'llaniladi.\n\n**Dastlabki huquqiy yo'l-yo'riq:**\nFuqarolik munosabatlarida tuzilgan shartnomalar, bitimlar va majburiyatlar O'zbekiston Respublikasi Fuqarolik kodeksiga muvofiq ijro etilishi shart. Huquqingiz buzilgan deb hisoblasangiz, dalillar (shartnoma, yozishmalar, to'lov cheklari) asosida da'vo bildirish huquqiga egasiz.\n\n**Aniqlik kiritish uchun:**\nIltimos, hodisa qachon yuz berganligi va o'rtada yozma shartnoma yoki tilxat mavjudligini yozib yuborsangiz, aniqroq maslahat bera olamiz."
+  },
+  "administrative": {
+   "issue_statement": "Davlat organlari yoki mansabdor shaxslarning ma'muriy jarima va qarorlari bo'yicha e'tiroz.",
+   "substantive_analysis": "O'zbekiston Respublikasi MJtK normalariga binoan, ma'muriy jazo choralari faqat qonunda belgilangan vakolat doirasida qo'llaniladi. Fuqaro bayonnomaga o'z e'tirozlarini kiritish va 10 kun muddatda sudga shikoyat qilish huquqiga ega.",
+   "action_steps": [
+    "Ma'muriy bayonnoma (protokol) yoki qaror nusxasini rasman oling.",
+    "Qaror chiqarilgan kundan boshlab 10 kunlik shikoyat muddatini o'tkazib yubormang.",
+    "Tuman ma'muriy sudiga dalillar bilan da'vo arizasi kiriting."
+   ],
+   "content_template": "Murojaatingiz **Ma'muriy huquq** sohasiga tegishli.\n\n**Dastlabki huquqiy tushuntirish:**\nO'zbekiston Respublikasi MJtK normalariga binoan, ma'muriy jazo choralari faqat qonunda belgilangan vakolat doirasida qo'llaniladi. Fuqaro bayonnomaga o'z e'tirozlarini kiritish va 10 kun muddatda sudga shikoyat qilish huquqiga ega.\n\n**Amaliy qadamlar:**\n1. Ma'muriy bayonnoma (protokol) yoki qaror nusxasini rasman oling.\n2. Qaror chiqarilgan kundan boshlab 10 kunlik shikoyat muddatini o'tkazib yubormang.\n3. Tuman ma'muriy sudiga dalillar bilan da'vo arizasi kiriting."
+  }
+ }
+}

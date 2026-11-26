@@ -79,10 +79,10 @@ Gate Result: **PASS** (Milestone 5 Passed All Gate Criteria Unanimously)
 ---
 
 ## Gate — Milestone 6 (Final Milestone: 100% E2E Pass & Adversarial Hardening)
-Status: IN_PROGRESS
+Status: COMPLETED
 | Agent | Role | Verdict | Source |
 |-------|------|---------|--------|
-| challenger_m6_1 | teamwork_challenger | IN_PROGRESS (Tier 5 Hardening) | - |
-| challenger_m6_2 | teamwork_challenger | IN_PROGRESS (Live Route Matrix) | - |
+| challenger_m6_2 | teamwork_challenger | APPROVE (36 live HTTP probes passed on port 3098, 27 routes verified) | handoff.md |
+| challenger_m6_1_retry | teamwork_challenger | APPROVE (84/84 core E2E + 43/43 Tier 5 adversarial tests passed = 127/127 total) | handoff.md |
 
-Gate Result: PENDING
+Gate Result: **PASS** (Milestone 6 Passed All Gate Criteria Unanimously)

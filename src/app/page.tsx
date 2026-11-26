@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -53,7 +54,20 @@ const CATEGORY_STATUTES: Record<string, string> = {
   tax: "Soliq Kodeksi",
 };
 
+const JusticeScalesCanvas = dynamic(
+  () => import("@/components/3d/JusticeScalesCanvas"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex min-h-[360px] items-center justify-center text-[#D4AF37] md:min-h-[440px]">
+        <Scale className="h-16 w-16 opacity-70" aria-hidden />
+      </div>
+    ),
+  }
+);
+
 const NAV = [
+  { href: "#namuna", label: "Tahlil namunasi" },
   { href: "#sohalar", label: "Sohalar" },
   { href: "#qanday-ishlaydi", label: "Qanday ishlaydi" },
   { href: "#advokatlar", label: "Advokatlar" },
@@ -235,46 +249,54 @@ export default function LandingPage() {
 
       <main id="asosiy">
         {/* Hero */}
-        <section className="border-b">
-          <div className="container grid gap-12 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
+        <section className="relative overflow-hidden border-b border-white/10 bg-ink text-ink-foreground">
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px bg-white/10 lg:block" />
+          <div className="container grid gap-10 py-12 sm:py-16 lg:min-h-[690px] lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-12 lg:py-20">
             <div className="rise-in">
-              <p className="eyebrow">O&apos;zbekiston qonunchiligi bo&apos;yicha</p>
-              <h1 className="font-editorial-heading mt-3 max-w-[16ch] text-[2.5rem] font-semibold leading-[1.05] sm:text-5xl lg:text-[3.5rem]">
-                Qaysi qonun sizni himoya qilishini bilib oling
+              <p className="flex items-center gap-2 text-sm font-semibold text-[#D7B66B]">
+                <span className="h-px w-8 bg-[#D7B66B]" />
+                O&apos;zbekiston qonunchiligi bo&apos;yicha
+              </p>
+              <h1 className="font-editorial-heading mt-5 max-w-[13ch] text-[2.7rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4.25rem]">
+                Huquqingizni bilish — adolat sari birinchi qadam
               </h1>
-              <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-                Muammoingizni yozing: tizim tegishli kodeks moddalarini topadi va qadamlarni
-                tushuntiradi. Keyin tekshirilgan advokat bilan onlayn bog&apos;lanasiz.
+              <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+                Muammoingizni oddiy tilda yozing. Tegishli huquqiy yo&apos;nalish va
+                keyingi qadamlarni ko&apos;ring, zarur bo&apos;lsa advokat toping.
               </p>
 
-              <form onSubmit={submitInquiry} className="mt-8 max-w-xl" aria-label="Huquqiy savol">
+              <form
+                onSubmit={submitInquiry}
+                className="mt-8 max-w-xl border border-white/15 bg-[#F7F4EE] p-4 text-foreground shadow-[4px_4px_0_rgba(0,0,0,0.18)] sm:p-5"
+                aria-label="Huquqiy savol"
+              >
                 <label htmlFor="inquiry" className="mb-2 block text-sm font-semibold">
-                  Muammoingiz nima?
+                  Huquqiy masalangizni yozing
                 </label>
                 <textarea
                   id="inquiry"
                   value={inquiryText}
                   onChange={(e) => setInquiryText(e.target.value)}
                   rows={3}
-                  placeholder="Masalan: ish beruvchi 2 oydan beri maosh bermayapti"
-                  className="w-full resize-none rounded-lg border border-input bg-card px-4 py-3 text-base leading-relaxed placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+                  placeholder="Masalan: ish beruvchim maoshimni kechiktiryapti..."
+                  className="w-full resize-none border border-input bg-card px-4 py-3 text-base leading-relaxed placeholder:text-muted-foreground/70 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                 />
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <Button type="submit" size="lg" className="group">
-                    Tahlil qilish
+                    Dastlabki tahlilni boshlash
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
-                  <p className="text-sm text-muted-foreground">Ro&apos;yxatdan o&apos;tish shart emas</p>
+                  <p className="text-xs text-muted-foreground">Ro&apos;yxatdan o&apos;tish shart emas</p>
                 </div>
               </form>
 
-              <div className="mt-6 flex max-w-xl flex-wrap gap-2" role="group" aria-label="Tayyor savollar">
+              <div className="mt-5 flex max-w-xl flex-wrap gap-2" role="group" aria-label="Tayyor savollar">
                 {PROMPTS.map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => submitInquiry(undefined, p)}
-                    className="min-h-9 rounded-md border bg-card px-3 py-1.5 text-left text-sm transition-colors hover:border-primary hover:text-primary"
+                    className="min-h-10 border border-white/20 px-3 py-2 text-left text-xs text-ink-foreground transition-colors hover:border-[#D7B66B] hover:text-[#F1D99D] sm:text-sm"
                   >
                     {p}
                   </button>
@@ -282,63 +304,28 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Sample ledger */}
-            <div className="rise-in lg:pt-2" style={{ "--i": 2 } as React.CSSProperties}>
-              <div className="overflow-hidden rounded-lg border bg-card">
-                <div role="tablist" aria-label="Namunaviy holatlar" className="flex border-b bg-secondary/60">
-                  {SAMPLES.map((s, i) => (
-                    <button
-                      key={s.tag}
-                      role="tab"
-                      id={`sample-tab-${i}`}
-                      aria-selected={sample === i}
-                      aria-controls="sample-panel"
-                      onClick={() => setSample(i)}
-                      className={cn(
-                        "relative min-h-11 flex-1 px-2 text-sm font-semibold transition-colors",
-                        sample === i ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground"
-                      )}
-                    >
-                      {s.tag}
-                      {sample === i && <span className="absolute inset-x-0 top-0 h-0.5 bg-primary" />}
-                    </button>
-                  ))}
+            <div className="rise-in relative mx-auto w-full max-w-[560px]" style={{ "--i": 2 } as React.CSSProperties}>
+              <div className="absolute inset-4 border border-[#D7B66B]/20 sm:inset-8" aria-hidden />
+              <div className="relative overflow-hidden border border-white/15 bg-[#101923]">
+                <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-white/10 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted sm:px-6">
+                  <span>Themis · Huquqiy yordam</span>
+                  <span className="text-[#D7B66B]">Adolat mezoni</span>
                 </div>
-
-                <div
-                  id="sample-panel"
-                  role="tabpanel"
-                  aria-labelledby={`sample-tab-${sample}`}
-                  key={sample}
-                  className="rise-in p-6 sm:p-7"
-                >
-                  <p className="text-xs font-semibold text-muted-foreground">Namuna: savol</p>
-                  <p className="font-editorial-heading mt-1.5 text-lg leading-snug">{active.situation}</p>
-
-                  <hr className="my-5" />
-
-                  <p className="text-xs font-semibold text-muted-foreground">Tegishli norma</p>
-                  <p className="mt-1.5 inline-block rounded-md border border-primary/25 bg-primary/5 px-2.5 py-1 text-sm font-medium text-primary">
-                    {active.article}
+                <div className="pt-8">
+                  <JusticeScalesCanvas className="min-h-[340px] md:min-h-[430px]" />
+                </div>
+                <div className="relative z-10 border-t border-white/10 bg-ink/90 px-5 py-4 sm:px-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#D7B66B]">
+                    Konstitutsiya · 55-modda
                   </p>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed">{active.triage}</p>
-
-                  <p className="mt-5 text-xs font-semibold text-muted-foreground">Keyingi qadamlar</p>
-                  <ol className="mt-2 space-y-2.5">
-                    {active.steps.map((s, i) => (
-                      <li key={s} className="flex gap-3 text-[0.9375rem] leading-snug">
-                        <span className="font-editorial-heading w-5 shrink-0 text-lg font-semibold leading-none text-accent">
-                          {i + 1}
-                        </span>
-                        {s}
-                      </li>
-                    ))}
-                  </ol>
+                  <p className="mt-1 font-editorial-heading text-lg leading-snug text-ink-foreground">
+                    Malakali yuridik yordam olish huquqi — har bir inson uchun.
+                  </p>
                 </div>
-                <p className="border-t bg-secondary/40 px-6 py-3 text-xs text-muted-foreground">
-                  Namunaviy javob. Haqiqiy maslahat uchun advokatga murojaat qiling.
-                </p>
               </div>
+              <p className="mt-4 text-center text-xs text-ink-muted">
+                AI tahlili dastlabki ma&apos;lumot beradi, advokat maslahatining o&apos;rnini bosmaydi.
+              </p>
             </div>
           </div>
         </section>
@@ -366,6 +353,78 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* Sample analysis */}
+        <section id="namuna" className="border-b bg-secondary/40">
+          <div className="container grid gap-8 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-14 lg:py-20">
+            <div className="lg:sticky lg:top-28">
+              <p className="eyebrow">Tahlil namunasi</p>
+              <h2 className="font-editorial-heading mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
+                Savol qanday qilib aniq qadamga aylanadi?
+              </h2>
+              <p className="mt-4 max-w-[48ch] leading-relaxed text-muted-foreground">
+                Quyidagi javoblar tanish vaziyatlarga asoslangan namunalardir.
+                Har bir ishning tafsilotlari va qo&apos;llanadigan qonunlar farq qilishi mumkin.
+              </p>
+            </div>
+
+            <div className="overflow-hidden border border-border bg-card shadow-[3px_3px_0_hsl(var(--ink)/0.08)]">
+              <div role="tablist" aria-label="Namunaviy holatlar" className="flex flex-wrap border-b bg-secondary/60">
+                {SAMPLES.map((s, i) => (
+                  <button
+                    key={s.tag}
+                    role="tab"
+                    id={`sample-tab-${i}`}
+                    aria-selected={sample === i}
+                    aria-controls="sample-panel"
+                    onClick={() => setSample(i)}
+                    className={cn(
+                      "relative min-h-12 flex-1 px-3 text-sm font-semibold transition-colors",
+                      sample === i ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {s.tag}
+                    {sample === i && <span className="absolute inset-x-0 top-0 h-0.5 bg-primary" />}
+                  </button>
+                ))}
+              </div>
+
+              <div
+                id="sample-panel"
+                role="tabpanel"
+                aria-labelledby={`sample-tab-${sample}`}
+                key={sample}
+                className="rise-in p-5 sm:p-7"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Vaziyat</p>
+                <p className="font-editorial-heading mt-2 text-xl leading-snug">{active.situation}</p>
+
+                <hr className="my-5" />
+
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Tegishli norma</p>
+                <p className="mt-2 inline-block border border-primary/25 bg-primary/5 px-2.5 py-1 text-sm font-medium text-primary">
+                  {active.article}
+                </p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed">{active.triage}</p>
+
+                <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Keyingi qadamlar</p>
+                <ol className="mt-3 space-y-3">
+                  {active.steps.map((s, i) => (
+                    <li key={s} className="flex gap-3 text-[0.9375rem] leading-snug">
+                      <span className="font-editorial-heading w-5 shrink-0 text-lg font-semibold leading-none text-accent">
+                        {i + 1}
+                      </span>
+                      {s}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <p className="border-t bg-secondary/40 px-5 py-3 text-xs text-muted-foreground sm:px-7">
+                Namuna tariqasida keltirilgan. Aniq holat bo&apos;yicha advokat bilan maslahatlashing.
+              </p>
             </div>
           </div>
         </section>

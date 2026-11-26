@@ -66,6 +66,7 @@ export default function JusticeScalesCanvas({
     let ro: ResizeObserver | null = null;
     let io: IntersectionObserver | null = null;
     let renderer: THREE.WebGLRenderer | null = null;
+    let timer: THREE.Timer | null = null;
 
     try {
       // Check prefers-reduced-motion safely
@@ -102,7 +103,7 @@ export default function JusticeScalesCanvas({
       }
       renderer.toneMappingExposure = 1.15;
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
 
       // Materials
       const brassMaterial = new THREE.MeshStandardMaterial({
@@ -341,14 +342,17 @@ export default function JusticeScalesCanvas({
       }
 
       // Animation Loop with Spring Physics
-      const clock = new THREE.Clock();
+      timer = new THREE.Timer();
+      timer.connect(document);
+      const animationTimer = timer;
 
       const animate = () => {
         animationFrameId = requestAnimationFrame(animate);
+        animationTimer.update();
         if (!isVisible || !renderer) return;
 
-        const dt = Math.min(clock.getDelta(), 0.1);
-        const elapsed = clock.getElapsedTime();
+        const dt = Math.min(animationTimer.getDelta(), 0.1);
+        const elapsed = animationTimer.getElapsed();
 
         if (!prefersReducedMotion) {
           const ambientBreath = Math.sin(elapsed * 0.9) * 0.035;
@@ -411,6 +415,7 @@ export default function JusticeScalesCanvas({
       if (io) {
         io.disconnect();
       }
+      timer?.dispose();
 
       // Dispose all GPU geometries & materials
       disposables.forEach((item) => {

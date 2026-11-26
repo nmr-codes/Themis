@@ -7,11 +7,13 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatPrice(amount: number, currency: string = "UZS"): string {
   return (
-    new Intl.NumberFormat("uz-UZ", {
+    new Intl.NumberFormat("en-US", {
       style: "decimal",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
-    }).format(amount) +
+    })
+      .format(amount)
+      .replace(/,/g, " ") +
     " " +
     currency
   );

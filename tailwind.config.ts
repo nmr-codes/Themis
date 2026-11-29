@@ -18,8 +18,7 @@ const config = {
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        // Single UI family; tabular figures are applied via .font-mono in globals.css.
-        display: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-display)", "var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       colors: {
@@ -64,9 +63,24 @@ const config = {
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
         info: "hsl(var(--info))",
-        // Warm Uzbek Heritage Palette Tokens
+        // The 3-Color Attractor: Violet
+        violet: {
+          DEFAULT: "#7C3AED",
+          50: "#F5F3FF",
+          100: "#EDE9FE",
+          200: "#DDD6FE",
+          300: "#C4B5FD",
+          400: "#A78BFA",
+          500: "#8B5CF6",
+          600: "#7C3AED",
+          700: "#6D28D9",
+          800: "#5B21B6",
+          900: "#4C1D95",
+          950: "#2E1065",
+        },
+        // Heritage color palettes preserved for compatibility
         samarkand: {
-          DEFAULT: "#0D47A1", // Samarkand Azure
+          DEFAULT: "#0D47A1",
           50: "#EEF4FC",
           100: "#D7E6F8",
           200: "#B2D0F2",
@@ -80,7 +94,7 @@ const config = {
           950: "#0A1B38",
         },
         bukhara: {
-          DEFAULT: "#B84A2A", // Bukhara Terracotta
+          DEFAULT: "#B84A2A",
           50: "#FDF5F2",
           100: "#FCE7E0",
           200: "#F9D1C3",
@@ -93,7 +107,7 @@ const config = {
           900: "#6C2E1C",
         },
         emerald: {
-          seal: "#166534", // Noble Emerald Adliya Seal
+          seal: "#166534",
           DEFAULT: "#166534",
           50: "#F0FDF4",
           100: "#DCFCE7",
@@ -107,7 +121,7 @@ const config = {
           900: "#14532D",
         },
         gold: {
-          crest: "#C59B27", // Antique Gold / Judicial Crest
+          crest: "#C59B27",
           DEFAULT: "#C59B27",
           50: "#FAF7EE",
           100: "#F4ECD6",
@@ -121,7 +135,7 @@ const config = {
           900: "#432C0D",
         },
         parchment: {
-          DEFAULT: "#FAF8F5", // Warm Parchment
+          DEFAULT: "#FAF8F5",
           50: "#FDFCF8",
           100: "#FAF8F5",
           200: "#F4EFE0",
@@ -130,7 +144,7 @@ const config = {
           500: "#CABE95",
         },
         obsidian: {
-          DEFAULT: "#0B132B", // Obsidian Document Ink
+          DEFAULT: "#0B132B",
           50: "#F4F6FA",
           100: "#E5E9F2",
           200: "#C8D1E3",
@@ -143,7 +157,6 @@ const config = {
           900: "#0B132B",
         },
         lapis: {
-          // Backward compatibility alias for existing codebase
           50: "#EEF4FC",
           100: "#D7E6F8",
           200: "#B2D0F2",
@@ -157,10 +170,10 @@ const config = {
           950: "#081021",
         },
         seal: {
-          DEFAULT: "#166534", // Noble Emerald Verification Seal
+          DEFAULT: "#166534",
           dark: "#14532D",
           light: "#DCFCE7",
-          ruby: "#8B1E1E", // Notary wax seal
+          ruby: "#8B1E1E",
         },
       },
       borderRadius: {
@@ -169,14 +182,15 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        parchment: "0 2px 10px rgba(11, 19, 43, 0.04), 0 12px 30px rgba(11, 19, 43, 0.06)",
-        folio: "0 4px 20px -2px rgba(11, 19, 43, 0.08), 0 16px 40px -6px rgba(11, 19, 43, 0.12)",
-        gold: "0 0 25px rgba(197, 155, 39, 0.25)",
-        seal: "0 4px 14px rgba(22, 101, 52, 0.25)",
+        parchment: "0 2px 10px rgba(0, 0, 0, 0.04), 0 12px 30px rgba(0, 0, 0, 0.06)",
+        folio: "0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 16px 40px -6px rgba(0, 0, 0, 0.12)",
+        gold: "0 0 25px rgba(124, 58, 237, 0.25)",
+        violet: "0 4px 20px -2px rgba(124, 58, 237, 0.35)",
+        seal: "0 4px 14px rgba(124, 58, 237, 0.25)",
       },
       backgroundImage: {
-        "court-mesh": "radial-gradient(at 0% 0%, rgba(197, 155, 39, 0.08) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(13, 71, 161, 0.07) 0px, transparent 50%)",
-        "guilloche": "repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 1px, transparent 1px, transparent 10px)",
+        "court-mesh": "none",
+        "guilloche": "none",
       },
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
